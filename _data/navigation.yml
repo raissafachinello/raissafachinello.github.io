@@ -1,34 +1,29 @@
-#
-# Work based on https://github.com/mmistakes/minimal-mistakes/blob/master/_data/ui-text.yml
-#
-# Configuration: Add to _config.yml
-# locale: "en-US"  [YOUR PREFERRED LOCALE]
-#
-# How to use:
-# {{ site.data.navigation[site.locale].nav.<var_name> | default: 'text' }}
+# Itens do menu principal.
+# "section" é o id da seção na página (ex.: section: about leva a #about).
+# A chave abaixo precisa ser igual ao "locale" do _config.yml.
 
-# English (default)
-# -----------------
-en: &DEFAULT_EN
+en-US:
   nav:
     - title: "Sobre mim"
       section: about
+    - title: "Como ajudo"
+      section: help
     - title: "Serviços"
       section: services
     - title: "Como funciona"
-      section: how_it_works  
-    - title: "Minhas redes"
+      section: how_it_works
+    - title: "Redes"
       section: team
     - title: "Contato"
       section: contact
     - title: "Endereço"
       section: address
-en-US:
-  <<: *DEFAULT_EN
-en-CA:
-  <<: *DEFAULT_EN
-en-GB:
-  <<: *DEFAULT_EN
-en-AU:
-  <<: *DEFAULT_EN
 
+  # Botões no canto direito do menu, com o mesmo peso visual.
+  # Use "section" para uma seção da home ou "url" para outra página.
+  # O botão da página atual aparece preenchido.
+  ctas:
+    - title: "Adultos e idosos"
+      section: services
+    - title: "Infantil"
+      url: "/psicologia-infantil/"

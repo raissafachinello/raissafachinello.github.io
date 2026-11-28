@@ -1,17 +1,62 @@
 <!-- About -->
-<section class="page-section" id="{{ site.data.sitetext[site.locale].about.section | default: "about" }}">
-  <div class="container container-center">
-    <div class="row">
-      <div class="col-lg-12 text-center">
-        <h2 class="section-heading text-uppercase">{{ site.data.sitetext[site.locale].about.title | default: "About Us" }}</h2>
-        <h3 class="section-subheading text-muted">{{ site.data.sitetext[site.locale].about.text | default: "" }}</h3>
+{% assign t = site.data.sitetext[site.locale].about %}
+<section class="page-section" id="{{ t.section | default: "about" }}">
+  <div class="container">
+    <div class="about-grid">
+
+      {% if t.photo %}
+      <img class="about-photo"
+           src="{{ t.photo | relative_url }}"
+           alt="{{ t.photo_alt | default: t.title }}"
+           loading="lazy" decoding="async">
+      {% endif %}
+
+      <div class="about-text">
+        <h2 class="section-heading text-uppercase">{{ t.title | default: "About Us" }}</h2>
+        {% if t.role %}<p class="about-role">{{ t.role }}</p>{% endif %}
+
+        <div class="about-body">
+          {{ t.intro | default: t.body | markdownify }}
+        </div>
+
+        {% if t.tags %}
+        <ul class="about-tags">
+          {% for tag in t.tags %}<li>{{ tag }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if t.cta_link %}
+        <a class="about-cta js-scroll-trigger" href="{{ t.cta_link }}">{{ t.cta_text | default: "Contato" }}</a>
+        {% endif %}
       </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="large text-muted">{{ site.data.sitetext[site.locale].about.body | markdownify }}</div>
-      </div>
+
     </div>
   </div>
 </section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem;
+                align-items: center; max-width: 960px; margin: 0 auto; }
+  @media (min-width: 768px) { .about-grid { grid-template-columns: 340px 1fr; gap: 3.5rem; } }
+
+  .about-photo { width: 100%; max-width: 340px; aspect-ratio: 4 / 5; object-fit: cover;
+                 border-radius: 16px; margin: 0 auto; }
+
+  .about-text { text-align: center; }
+  .about-text .section-heading { margin-bottom: .25rem; }
+  .about-role { color: var(--cor-escura, #266a6a); font-weight: 600; margin-bottom: 1.5rem; }
+  .about-body p { font-size: 1.1rem; line-height: 1.8; color: #3d4852; }
+
+  .about-tags { list-style: none; padding: 0; margin: 1rem 0 1.75rem;
+                display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .about-tags li { border: 1px solid var(--cor-principal, #2f7f7f); color: var(--cor-escura, #266a6a);
+                   border-radius: 999px; padding: .3rem .85rem; font-size: .95rem; }
+
+  /* Botão secundário: contorno, para não competir com os botões de agendar */
+  .about-cta { display: inline-block; padding: .75rem 1.5rem; border-radius: 999px;
+               font-weight: 600; text-decoration: none; background: transparent;
+               color: var(--cor-principal, #2f7f7f); border: 2px solid var(--cor-principal, #2f7f7f);
+               transition: background .2s ease, color .2s ease; }
+  .about-cta:hover { background: var(--cor-suave, #e6f4f4); color: var(--cor-escura, #266a6a); }
+</style>
 <!-- End About -->

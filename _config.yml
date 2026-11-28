@@ -1,40 +1,45 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that.
-# This file is *NOT* reloaded automatically when you use 'bundle exec jekyll serve'.
-# If you change this file, please restart the server process.
+# Configurações do site.
+# Este arquivo NÃO é recarregado sozinho pelo "jekyll serve":
+# depois de alterá-lo, pare e rode o servidor de novo.
 
-# Site settings
-# are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
+url: "https://raissafachinello.com.br"
+baseurl: ""
 
-#theme: jekyll-agency
-remote_theme: raviriley/agency-jekyll-theme
+home_title: "Psicóloga em Maringá | Raíssa Bueno Fachinello - CRP 08/20509"
+title: Raíssa Bueno Fachinello
+email: raissabuenof@gmail.com
+description: "Psicóloga clínica em Maringá - Paraná. Psicoterapia psicanalítica para adultos e idosos, presencial e online. CRP 08/20509."
+author: Raíssa Bueno Fachinello
 
-url    : "" # the base hostname & protocol for your site, e.g. http://example.com
-baseurl: "" # the subpath of your site, e.g. /blog
+locale: "en-US"
+timezone: America/Sao_Paulo
 
-title      : Raíssa Bueno Fachinello
-email      : raissabuenof@gmail.com #this is also the email contact forms will go to
-description: "Site description"
-author     : Raissa Bueno Fachinello
-# logo:     #optional, defaults to site title
-  # path: assets\img\clients\creative-market.jpg
-  # height: 60 #height in px, defaults to 52px
-
-locale: "en-US" # See available languages in _data/sitetext.yml
-
-collections:
-  portfolio:
-
+business:
+  telephone: "+5544998053627"
+  street: "Rua Néo Alves Martins, 3415, Ed. Albert Sabin, Sala 304"
+  city: "Maringá"
+  region: "PR"
+  postal_code: "87013-060"
+  same_as:
+    - "https://www.instagram.com/raissafachinellopsi"
+    - "https://www.facebook.com/psicologaraissabueno"
 markdown: kramdown
 
-# Uncomment following line to use Formspree form ID based URL instead of email based URL
-# Details: https://help.formspree.io/hc/en-us/articles/360017735154-How-to-prevent-spam
+# Silencia o aviso de depreciação do @import do Sass no build local (Dart Sass).
+# Não dá para migrar para @use: o build clássico do GitHub Pages usa libsass,
+# que não entende @use. O GitHub Pages ignora esta opção.
+sass:
+  silence_deprecations:
+    - import
+
 formspree_form_path: "f/xqkwreol"
 
 plugins:
-  - jekyll-remote-theme
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE.txt
+  - vendor

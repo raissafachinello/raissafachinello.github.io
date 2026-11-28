@@ -1,17 +1,79 @@
 <!-- How it works -->
-<section class="page-section" id="{{ site.data.sitetext[site.locale].how_it_works.section | default: "" }}">
-  <div class="container container-center">
-    <div class="row">
-      <div class="col-lg-12 text-center">
-        <h2 class="section-heading text-uppercase">{{ site.data.sitetext[site.locale].how_it_works.title | default: "" }}</h2>
-        <h3 class="section-subheading text-muted">{{ site.data.sitetext[site.locale].how_it_works.text | default: "" }}</h3>
-      </div>
+{% assign t = site.data.sitetext[site.locale].how_it_works %}
+<section class="page-section" id="{{ t.section | default: "how_it_works" }}">
+  <div class="container">
+
+    <div class="text-center">
+      <h2 class="section-heading text-uppercase">{{ t.title }}</h2>
+      {% if t.text %}<h3 class="section-subheading text-muted">{{ t.text }}</h3>{% endif %}
+      {% if t.lead %}<div class="hiw-lead">{{ t.lead | markdownify }}</div>{% endif %}
     </div>
-    <div class="row">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="large text-muted">{{ site.data.sitetext[site.locale].how_it_works.body | markdownify }}</div>
-      </div>
+
+    <div class="hiw-grid">
+      {% for item in t.items %}
+      <article class="hiw-card">
+        <div class="hiw-card-head">
+          <span class="hiw-icon" aria-hidden="true"><i class="{{ item.icon | default: "fas fa-circle" }}"></i></span>
+          <h4 class="hiw-title">{{ item.title }}</h4>
+        </div>
+
+        {% if item.highlights %}
+        <div class="hiw-highlights">
+          {% for h in item.highlights %}
+          <div class="hiw-highlight">
+            <span class="hiw-value">{{ h.value }}</span>
+            <span class="hiw-label">{{ h.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="hiw-body">{{ item.body | markdownify }}</div>
+      </article>
+      {% endfor %}
     </div>
+
+    {% if t.cta_link %}
+    <div class="text-center hiw-cta-wrap">
+      <a class="hiw-cta" href="{{ t.cta_link }}">{{ t.cta_text | default: "Agendar atendimento" }}</a>
+    </div>
+    {% endif %}
+
   </div>
 </section>
+
+<style>
+  #how_it_works { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; }
+  #how_it_works > .container { width: 100%; }
+
+  .hiw-lead { max-width: 680px; margin: 1rem auto 0; }
+  .hiw-lead p { font-size: 1.15rem; line-height: 1.8; color: #3d4852; margin: 0; }
+
+  .hiw-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+              max-width: 1000px; margin: 3rem auto 0; }
+  @media (min-width: 768px) { .hiw-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .hiw-card { background: #fff; border: 1px solid #e3eeee; border-radius: 16px;
+              padding: 2rem 1.75rem; box-shadow: 0 2px 12px rgba(74,168,168,.08);
+              text-align: left; }
+  .hiw-card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+  .hiw-icon { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: flex;
+              align-items: center; justify-content: center; background: #e6f4f4;
+              color: #3f9a9a; font-size: 1.3rem; }
+  .hiw-title { margin: 0; font-size: 1.2rem; color: #2f7f7f; }
+
+  .hiw-body p { font-size: 1rem; line-height: 1.75; color: #3d4852; margin-bottom: .75rem; }
+  .hiw-body p:last-child { margin-bottom: 0; }
+
+  .hiw-highlights { display: flex; gap: 1rem; margin-bottom: 1.1rem; }
+  .hiw-highlight { flex: 1; text-align: center; background: #f1f8f8; border-radius: 12px;
+                   padding: .85rem .5rem; }
+  .hiw-value { display: block; font-size: 1.6rem; font-weight: 700; color: #3f9a9a; line-height: 1.2; }
+  .hiw-label { display: block; font-size: .85rem; color: #5b6770; margin-top: .2rem; }
+
+  .hiw-cta-wrap { margin-top: 2.5rem; }
+  .hiw-cta { display: inline-block; background: #4aa8a8; color: #fff; padding: .75rem 1.5rem;
+             border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .hiw-cta:hover { background: #3f9a9a; color: #fff; }
+</style>
 <!-- End How it works -->
