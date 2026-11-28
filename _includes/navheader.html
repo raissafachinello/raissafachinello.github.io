@@ -2,40 +2,7 @@
 {% assign wa_link = h["whatsapp-url"] | default: site.data.sitetext[site.locale].contact.whatsapp_link %}
 {% assign about_id = site.data.sitetext[site.locale].about.section | default: "about" %}
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-xl navbar-dark fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scroll-trigger" href="#page-top">
-        {%- if site.logo -%}
-          <img height="{{ site.logo.height | default: 52 }}" src="{{ site.logo.path | relative_url }}" alt="{{ site.title }}"/>
-        {%- else -%}
-          <p style="line-height: 1; margin-bottom: 0;">{{ site.title }}</p>
-          <p style="font-size: 12px; font-family: 'Montserrat'">{{ h.sub_text }}</p>
-        {%- endif -%}
-      </a>
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
-              data-target="#navbarResponsive" aria-controls="navbarResponsive"
-              aria-expanded="false" aria-label="Abrir menu">
-        Menu <i class="fas fa-bars" aria-hidden="true"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav text-uppercase ml-auto">
-        {% for link in site.data.navigation[site.locale].nav %}
-          <li class="nav-item">
-            {%- if link.url -%}
-              <a class="nav-link js-scroll-trigger" href="{{ link.url }}">{{ link.title }}</a>
-            {%- elsif link.section -%}
-              <a class="nav-link js-scroll-trigger" href="#{{ link.section }}">{{ link.title }}</a>
-            {%- else -%}
-              <a class="nav-link js-scroll-trigger" href="#">{{ link.title }}</a>
-            {%- endif -%}
-          </li>
-        {% endfor %}
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <!-- End Navigation -->
+{% include nav.html %}
 
   <!-- Header -->
   <header class="masthead">
@@ -73,24 +40,6 @@
   <!-- End Header -->
 
   <style>
-    /* Menu */
-    #mainNav { background: #fff !important; }
-    #mainNav .navbar-collapse { background: #fff; }
-    #mainNav .navbar-toggler { background: var(--cor-principal, #2f7f7f); color: #fff;
-                               border: 0; border-radius: 8px; }
-
-    /* Links do menu: uma linha só, espaçamento menor */
-    #mainNav .navbar-brand { white-space: nowrap; color: var(--cor-escura, #266a6a) !important; }
-    #mainNav .navbar-nav .nav-link {
-      white-space: nowrap;
-      letter-spacing: .06em;
-      font-size: .82rem;
-      padding: .75rem .65rem !important;
-      color: var(--cor-escura, #266a6a) !important;
-    }
-    #mainNav .navbar-nav .nav-link:hover,
-    #mainNav .navbar-nav .nav-link.active { color: var(--cor-principal, #2f7f7f) !important; }
-
     /* Topo */
     :root { --hero-pos: center 20%; }   /* ajuste para enquadrar o rosto */
     header.masthead { position: relative; display: flex; align-items: flex-end;

@@ -18,3 +18,12 @@ en-US:
       section: contact
     - title: "Endereço"
       section: address
+
+  # Botões no canto direito do menu, com o mesmo peso visual.
+  # Use "section" para uma seção da home ou "url" para outra página.
+  # O botão da página atual aparece preenchido.
+  ctas:
+    - title: "Adultos e idosos"
+      section: services
+    - title: "Infantil"
+      url: "/psicologia-infantil/"

@@ -1,50 +1,113 @@
-<!-- Navigation -->
-<nav
-  class="navbar navbar-expand-lg navbar-dark fixed-top"
-  id="mainNav"
-  style="background-color: #ffffff"
->
-  <div class="container">
-    <a class="navbar-brand js-scroll-trigger" href="{{ site.baseurl }}/#">
-      {%- if site.logo -%}
-      <img
-        height="{{ site.logo.height | default: 52 }}"
-        src="{{ site.logo.path }}"
-      />
-      {%- else -%} {{ site.title }} {%- endif -%}
-    </a>
-    <button
-      class="navbar-toggler navbar-toggler-right"
-      type="button"
-      data-toggle="collapse"
-      data-target="#navbarResponsive"
-      aria-controls="navbarResponsive"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
-      Menu<i class="fas fa-bars"></i>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarResponsive">
-      <ul class="navbar-nav text-uppercase ml-auto">
-        {%- for link in site.data.navigation[site.locale].nav -%}
-        <li class="nav-item">
-          {%- if link.url -%}
-          <a class="nav-link js-scroll-trigger" href="{{ link.url }}"
-            >{{ link.title }}</a
-          >
-          {%- else if link.section -%}
-          <a
-            class="nav-link js-scroll-trigger"
-            href="{{ site.baseurl }}/#{{ link.section }}"
-            >{{ link.title }}</a
-          >
-          {%- else -%}
-          <a class="nav-link js-scroll-trigger" href="#">{{ link.title }}</a>
-          {%- endif -%}
-        </li>
-        {%- endfor -%}
-      </ul>
+{%- comment -%}
+  Menu principal, usado na home (via navheader.html) e nas demais páginas.
+  Fora da home, os links de seção apontam para "/#secao".
+{%- endcomment -%}
+{% assign nav_data = site.data.navigation[site.locale] %}
+{% assign h = site.data.sitetext[site.locale].header %}
+{% assign home_url = '/' | relative_url %}
+{% if page.url == '/' %}
+  {% assign section_prefix = '' %}
+  {% assign brand_href = '#page-top' %}
+{% else %}
+  {% assign section_prefix = home_url %}
+  {% assign brand_href = home_url %}
+{% endif %}
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-xl navbar-dark fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand js-scroll-trigger" href="{{ brand_href }}">
+        {%- if site.logo -%}
+          <img height="{{ site.logo.height | default: 52 }}" src="{{ site.logo.path | relative_url }}" alt="{{ site.title }}"/>
+        {%- else -%}
+          <p style="line-height: 1; margin-bottom: 0;">{{ site.title }}</p>
+          <p style="font-size: 12px; font-family: 'Montserrat'">{{ h.sub_text }}</p>
+        {%- endif -%}
+      </a>
+      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+              data-target="#navbarResponsive" aria-controls="navbarResponsive"
+              aria-expanded="false" aria-label="Abrir menu">
+        Menu <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav text-uppercase ml-auto">
+        {% for link in nav_data.nav %}
+          <li class="nav-item">
+            {%- if link.url -%}
+              <a class="nav-link" href="{{ link.url | relative_url }}">{{ link.title }}</a>
+            {%- elsif link.section -%}
+              <a class="nav-link js-scroll-trigger" href="{{ section_prefix }}#{{ link.section }}">{{ link.title }}</a>
+            {%- else -%}
+              <a class="nav-link js-scroll-trigger" href="#">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {% endfor %}
+        </ul>
+        {% if nav_data.ctas %}
+        <div class="nav-ctas">
+          {% for cta in nav_data.ctas %}
+            {% if cta.url %}
+              {% assign cta_href = cta.url | relative_url %}
+              {% assign cta_current = false %}
+              {% if page.url == cta.url %}{% assign cta_current = true %}{% endif %}
+              <a class="btn nav-cta{% if cta_current %} active{% endif %}" href="{{ cta_href }}"
+                 {% if cta_current %}aria-current="page"{% endif %}>{{ cta.title }}</a>
+            {% else %}
+              <a class="btn nav-cta js-scroll-trigger" href="{{ section_prefix }}#{{ cta.section }}">{{ cta.title }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
     </div>
-  </div>
-</nav>
-<!-- End Navigation -->
+  </nav>
+  <!-- End Navigation -->
+
+  <style>
+    #mainNav { background: #fff !important; }
+    #mainNav .navbar-collapse { background: #fff; }
+    #mainNav .navbar-toggler { background: var(--cor-principal, #2f7f7f); color: #fff;
+                               border: 0; border-radius: 8px; }
+
+    /* Links do menu: uma linha só, espaçamento menor */
+    #mainNav .navbar-brand { white-space: nowrap; color: var(--cor-escura, #266a6a) !important; }
+    #mainNav .navbar-nav .nav-link {
+      white-space: nowrap;
+      letter-spacing: .06em;
+      font-size: .82rem;
+      padding: .75rem .65rem !important;
+      color: var(--cor-escura, #266a6a) !important;
+    }
+    #mainNav .navbar-nav .nav-link:hover,
+    #mainNav .navbar-nav .nav-link.active { color: var(--cor-principal, #2f7f7f) !important; }
+
+    /* Botões do canto direito: mesmo peso, contorno; o da página atual fica preenchido */
+    #mainNav .nav-ctas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+    #mainNav .nav-cta {
+      display: inline-flex; align-items: center;
+      margin: 0; padding: .45rem .95rem;
+      border-radius: 999px; border: 1.5px solid var(--cor-principal, #2f7f7f);
+      background: #fff; color: var(--cor-escura, #266a6a);
+      font-family: 'Montserrat', sans-serif; font-size: .74rem; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+      transition: background .2s ease, color .2s ease;
+    }
+    #mainNav .nav-cta:hover,
+    #mainNav .nav-cta:focus,
+    #mainNav .nav-cta.active { background: var(--cor-principal, #2f7f7f); color: #fff; }
+    /* Menu completo (≥1200px): mais largura e links mais próximos para caber os dois botões */
+    @media (min-width: 1200px) {
+      #mainNav > .container { max-width: 1320px; padding-left: 1.5rem; padding-right: 1.5rem; }
+      #mainNav .navbar-brand { margin-right: .75rem; }
+      #mainNav .navbar-nav .nav-link { padding: .75rem .5rem !important; font-size: .78rem; letter-spacing: .05em; }
+      #mainNav .nav-ctas { flex-wrap: nowrap; margin: 0 0 0 .75rem; }
+      #mainNav .nav-cta { padding: .4rem .8rem; font-size: .72rem; }
+    }
+    /* Telas entre 1200 e 1399px: aperta mais um pouco */
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      #mainNav .navbar-brand { font-size: 1.3rem; }
+      #mainNav .navbar-nav .nav-link { padding: .75rem .4rem !important; font-size: .74rem; letter-spacing: .04em; }
+      #mainNav .nav-ctas { gap: .4rem; margin-left: .5rem; }
+      #mainNav .nav-cta { padding: .38rem .7rem; font-size: .7rem; letter-spacing: .04em; }
+    }
+  </style>
