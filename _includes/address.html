@@ -48,38 +48,38 @@
 </section>
 
 <style>
-  #address { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; }
+  @media (min-width: 992px) { #address { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; } }
   #address > .container { width: 100%; }
 
   .address-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem;
                   max-width: 1000px; margin: 3rem auto 0; }
   @media (min-width: 992px) { .address-grid { grid-template-columns: 340px 1fr; } }
 
-  .address-card { background: #fff; border: 1px solid #e3eeee; border-radius: 16px;
-                  padding: 2.25rem 1.75rem; box-shadow: 0 2px 12px rgba(74,168,168,.08);
+  .address-card { background: #fff; border: 1px solid var(--cor-borda); border-radius: 16px;
+                  padding: 2.25rem 1.75rem; box-shadow: 0 2px 12px rgba(var(--cor-rgb), .08);
                   text-align: center; display: flex; flex-direction: column; align-items: center;
                   justify-content: center; }
   .address-icon { width: 64px; height: 64px; border-radius: 50%; display: flex;
                   align-items: center; justify-content: center; margin-bottom: 1rem;
-                  background: #e6f4f4; color: #3f9a9a; font-size: 1.5rem; }
-  .address-place { font-size: 1.2rem; color: #2f7f7f; margin-bottom: .75rem; }
-  .address-text { font-style: normal; font-size: 1.02rem; line-height: 1.7; color: #3d4852;
+                  background: var(--cor-suave); color: var(--cor-principal); font-size: 1.5rem; }
+  .address-place { font-size: 1.2rem; color: var(--cor-principal); margin-bottom: .75rem; }
+  .address-text { font-style: normal; font-size: 1.02rem; line-height: 1.7; color: var(--cor-texto);
                   margin-bottom: 1rem; }
-  .address-hours { font-size: .97rem; color: #3d4852; margin-bottom: 1.25rem; }
-  .address-hours i { color: #3f9a9a; margin-right: .35rem; }
+  .address-hours { font-size: .97rem; color: var(--cor-texto); margin-bottom: 1.25rem; }
+  .address-hours i { color: var(--cor-principal); margin-right: .35rem; }
 
   .address-actions { display: flex; flex-direction: column; gap: .6rem; width: 100%; margin-top: .5rem; }
   .address-btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
                  padding: .8rem 1.25rem; border-radius: 999px; font-weight: 600;
                  text-decoration: none; transition: background .2s ease, transform .2s ease; }
-  .address-btn-primary { background: #4aa8a8; color: #fff; }
-  .address-btn-primary:hover { background: #3f9a9a; color: #fff; transform: translateY(-2px); }
-  .address-btn-secondary { background: #fff; color: #2f7f7f; border: 1px solid #4aa8a8; }
-  .address-btn-secondary:hover { background: #e6f4f4; color: #2f7f7f; }
-  .address-note { margin: 1.25rem 0 0; font-size: .9rem; line-height: 1.6; color: #5b6770; }
+  .address-btn-primary { background: var(--cor-principal); color: #fff; }
+  .address-btn-primary:hover { background: var(--cor-principal); color: #fff; transform: translateY(-2px); }
+  .address-btn-secondary { background: #fff; color: var(--cor-principal); border: 1px solid var(--cor-principal); }
+  .address-btn-secondary:hover { background: var(--cor-suave); color: var(--cor-principal); }
+  .address-note { margin: 1.25rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--cor-texto-suave); }
 
-  .address-map { border-radius: 16px; overflow: hidden; border: 1px solid #e3eeee;
-                 box-shadow: 0 2px 12px rgba(74,168,168,.08); min-height: 320px; }
+  .address-map { border-radius: 16px; overflow: hidden; border: 1px solid var(--cor-borda);
+                 box-shadow: 0 2px 12px rgba(var(--cor-rgb), .08); min-height: 320px; }
   @media (min-width: 992px) { .address-map { min-height: 440px; } }
   .address-map iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; }
 </style>

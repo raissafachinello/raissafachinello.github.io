@@ -75,7 +75,8 @@
   {% if page.layout == "page" %}
   <style>
     #pagecontainer { padding-top: 150px; }
-    @media only screen and (max-width: 991px) { #pagecontainer { padding-top: 100px; } }
+    /* Celular/tablet: altura do menu + barra de públicos, medida pelo site.js */
+    @media only screen and (max-width: 1199.98px) { #pagecontainer { padding-top: calc(var(--nav-h, 120px) + 1.5rem); } }
   </style>
   {% endif %}
 </head>

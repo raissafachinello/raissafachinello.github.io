@@ -13,6 +13,21 @@
   {% assign brand_href = home_url %}
 {% endif %}
 
+{%- comment -%} Botões de público, usados no menu (desktop) e na barra fixa (celular) {%- endcomment -%}
+{% capture cta_links %}
+  {% for cta in nav_data.ctas %}
+    {% if cta.url %}
+      {% assign cta_href = cta.url | relative_url %}
+      {% assign cta_current = false %}
+      {% if page.url == cta.url %}{% assign cta_current = true %}{% endif %}
+      <a class="btn nav-cta{% if cta_current %} active{% endif %}" href="{{ cta_href }}"
+         {% if cta_current %}aria-current="page"{% endif %}>{{ cta.title }}</a>
+    {% else %}
+      <a class="btn nav-cta js-scroll-trigger" href="{{ section_prefix }}#{{ cta.section }}">{{ cta.title }}</a>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
   <!-- Navigation -->
   <nav class="navbar navbar-expand-xl navbar-dark fixed-top" id="mainNav">
     <div class="container">
@@ -21,13 +36,14 @@
           <img height="{{ site.logo.height | default: 52 }}" src="{{ site.logo.path | relative_url }}" alt="{{ site.title }}"/>
         {%- else -%}
           <p style="line-height: 1; margin-bottom: 0;">{{ site.title }}</p>
-          <p style="font-size: 12px; font-family: 'Montserrat'">{{ h.sub_text }}</p>
+          <p style="font-size: 12px; font-family: 'Montserrat'; margin-bottom: 0;">{{ h.sub_text }}</p>
         {%- endif -%}
       </a>
       <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
               data-target="#navbarResponsive" aria-controls="navbarResponsive"
               aria-expanded="false" aria-label="Abrir menu">
-        Menu <i class="fas fa-bars" aria-hidden="true"></i>
+        <span class="toggler-open">Menu <i class="fas fa-bars" aria-hidden="true"></i></span>
+        <span class="toggler-close">Fechar <i class="fas fa-times" aria-hidden="true"></i></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav text-uppercase ml-auto">
@@ -44,57 +60,76 @@
         {% endfor %}
         </ul>
         {% if nav_data.ctas %}
-        <div class="nav-ctas">
-          {% for cta in nav_data.ctas %}
-            {% if cta.url %}
-              {% assign cta_href = cta.url | relative_url %}
-              {% assign cta_current = false %}
-              {% if page.url == cta.url %}{% assign cta_current = true %}{% endif %}
-              <a class="btn nav-cta{% if cta_current %} active{% endif %}" href="{{ cta_href }}"
-                 {% if cta_current %}aria-current="page"{% endif %}>{{ cta.title }}</a>
-            {% else %}
-              <a class="btn nav-cta js-scroll-trigger" href="{{ section_prefix }}#{{ cta.section }}">{{ cta.title }}</a>
-            {% endif %}
-          {% endfor %}
-        </div>
+        <div class="nav-ctas nav-ctas-desktop">{{ cta_links }}</div>
         {% endif %}
       </div>
     </div>
+    {% if nav_data.ctas %}
+    <!-- Celular e tablet: os dois públicos sempre visíveis, sem abrir o menu -->
+    <div class="nav-audience" aria-label="Atendimentos">
+      <div class="container nav-ctas">{{ cta_links }}</div>
+    </div>
+    {% endif %}
   </nav>
   <!-- End Navigation -->
 
   <style>
-    #mainNav { background: #fff !important; }
-    #mainNav .navbar-collapse { background: #fff; }
-    #mainNav .navbar-toggler { background: var(--cor-principal, #2f7f7f); color: #fff;
-                               border: 0; border-radius: 8px; }
+    #mainNav { background: var(--cor-fundo) !important; }
+    #mainNav .navbar-collapse { background: var(--cor-fundo); }
+    #mainNav .navbar-toggler { background: var(--cor-principal); color: #fff;
+                               border: 0; border-radius: 8px; min-width: 104px; }
+    #mainNav.no-anim, #mainNav.no-anim * { transition: none !important; }
+    #mainNav .navbar-toggler .toggler-close { display: none; }
+    #mainNav .navbar-toggler[aria-expanded="true"] .toggler-open { display: none; }
+    #mainNav .navbar-toggler[aria-expanded="true"] .toggler-close { display: inline; }
+
+    /* Menu aberto no celular: rola sozinho se não couber na tela, links fáceis de tocar */
+    @media (max-width: 1199.98px) {
+      #mainNav .navbar-collapse { max-height: calc(100vh - var(--nav-h, 80px)); overflow-y: auto;
+                                  margin: 0 -15px; padding: 0 15px .5rem; }
+      #mainNav .navbar-nav .nav-link { padding: .8rem .25rem !important; font-size: .9rem;
+                                       border-bottom: 1px solid var(--cor-borda); }
+      #mainNav .navbar-nav .nav-link.active { font-weight: 700; }
+      /* Os botões saem de dentro do menu e vão para a barra fixa abaixo dele */
+      #mainNav .nav-ctas.nav-ctas-desktop { display: none; }
+      #mainNav { flex-direction: column; align-items: stretch; padding-bottom: 0; }
+      #mainNav .nav-audience { width: 100%; border-top: 1px solid var(--cor-borda);
+                               background: var(--cor-fundo); }
+      #mainNav .nav-audience .nav-ctas { display: flex; flex-wrap: nowrap; gap: .5rem;
+                                         margin: 0 auto; padding-top: .5rem; padding-bottom: .5rem; }
+      #mainNav .nav-audience .nav-cta { flex: 1 1 0; min-width: 0; justify-content: center;
+                                        padding: .5rem .75rem; font-size: .75rem; }
+    }
+    @media (min-width: 1200px) {
+      #mainNav .nav-audience { display: none; }
+    }
 
     /* Links do menu: uma linha só, espaçamento menor */
-    #mainNav .navbar-brand { white-space: nowrap; color: var(--cor-escura, #266a6a) !important; }
+    #mainNav .navbar-brand { white-space: nowrap; color: var(--cor-escura) !important; }
     #mainNav .navbar-nav .nav-link {
       white-space: nowrap;
       letter-spacing: .06em;
       font-size: .82rem;
       padding: .75rem .65rem !important;
-      color: var(--cor-escura, #266a6a) !important;
+      color: var(--cor-escura) !important;
     }
     #mainNav .navbar-nav .nav-link:hover,
-    #mainNav .navbar-nav .nav-link.active { color: var(--cor-principal, #2f7f7f) !important; }
+    #mainNav .navbar-nav .nav-link.active { color: var(--cor-principal) !important; }
 
     /* Botões do canto direito: mesmo peso, contorno; o da página atual fica preenchido */
     #mainNav .nav-ctas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
     #mainNav .nav-cta {
       display: inline-flex; align-items: center;
       margin: 0; padding: .45rem .95rem;
-      border-radius: 999px; border: 1.5px solid var(--cor-principal, #2f7f7f);
-      background: #fff; color: var(--cor-escura, #266a6a);
+      border-radius: 999px; border: 1.5px solid var(--cor-principal);
+      background: transparent; color: var(--cor-escura);
       font-family: 'Montserrat', sans-serif; font-size: .74rem; font-weight: 700;
       letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
       transition: background .2s ease, color .2s ease;
     }
     #mainNav .nav-cta:hover,
     #mainNav .nav-cta:focus,
-    #mainNav .nav-cta.active { background: var(--cor-principal, #2f7f7f); color: #fff; }
+    #mainNav .nav-cta.active { background: var(--cor-principal); color: #fff; }
     /* Menu completo (≥1200px): mais largura e links mais próximos para caber os dois botões */
     @media (min-width: 1200px) {
       #mainNav > .container { max-width: 1320px; padding-left: 1.5rem; padding-right: 1.5rem; }

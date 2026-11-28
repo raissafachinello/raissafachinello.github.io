@@ -24,6 +24,6 @@ en-US:
   # O botão da página atual aparece preenchido.
   ctas:
     - title: "Adultos e idosos"
-      section: services
+      section: help
     - title: "Infantil"
       url: "/psicologia-infantil/"

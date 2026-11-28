@@ -1,14 +1,42 @@
 // Variables
 
-// Paleta da marca (única fonte da verdade)
-$primary:        #2f7f7f !default;   // botões, títulos, ícones
-$primary-dark:   #266a6a !default;   // textos de destaque, links
-$primary-darker: #1f5656 !default;   // hover de botões
-$primary-soft:   #e6f4f4 !default;   // fundo de ícones
-$primary-band:   #f1f8f8 !default;   // faixas de seção
-$primary-border: #e3eeee !default;   // bordas dos cartões
-$primary-field:  #d5e3e3 !default;   // bordas dos campos do formulário
+// ---------------------------------------------------------------------------
+// Paleta da marca (única fonte da verdade). Cada cor tem uma função.
+// Todas as combinações de texto abaixo passam no contraste mínimo (WCAG AA).
+// ---------------------------------------------------------------------------
+
+// Identidade: verde-azulado
+$primary:        #2f7f7f !default;   // títulos, ícones, links, botões secundários
+$primary-dark:   #266a6a !default;   // textos de destaque em fundo claro
+$primary-darker: #1f5656 !default;   // hover
+$primary-soft:   #e2efec !default;   // fundo dos ícones
 $primary-rgb:    47, 127, 127 !default;  // mesma cor do $primary, para sombras
+
+// Ação: terracota (só para "agendar" e chamadas principais)
+$action:         #a65a47 !default;   // texto branco: 5,0:1
+$action-hover:   #8a4a3a !default;
+
+// Fundos
+$bg:             #fbf7f0 !default;   // areia, fundo geral (no lugar do branco)
+$card:           #ffffff !default;   // cartões sobre o fundo areia
+$band:           #e8eee2 !default;   // sálvia, faixas alternadas
+$peach:          #f5e6d8 !default;   // pêssego, tom da página infantil
+$night:          #1f3d3d !default;   // faixa escura (adultos e idosos, rodapé)
+
+// Texto
+$text:           #2e3b3b !default;
+$text-soft:      #56635f !default;
+$text-on-night:  #f3efe6 !default;
+$text-on-night-soft: #c9dbd7 !default;
+
+// Bordas
+$border:         #e7dfd3 !default;   // bordas dos cartões
+$field:          #d9cfc1 !default;   // bordas dos campos do formulário
+
+// Compatibilidade com nomes antigos
+$primary-band:   $band !default;
+$primary-border: $border !default;
+$primary-field:  $field !default;
 
 // Restated Bootstrap Variables
 $gray-100: #f8f9fa !default;

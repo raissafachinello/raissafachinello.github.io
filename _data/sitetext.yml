@@ -211,12 +211,35 @@ en-US:
     directions_query: "Rua Néo Alves Martins, 3415, Maringá - PR, 87013-060"
 
   footer:
-    legal: "Política de Privacidade"
-    credentials: "Psicóloga clínica · CRP 08/20509 · Maringá - PR"
+    # Coluna 1: apresentação
+    description: "Psicóloga clínica em Maringá. Psicoterapia psicanalítica para crianças, adolescentes, adultos e idosos, presencial e on-line."
+    credentials: "CRP 08/20509"
+
+    # Coluna 2: links ("section" = seção da home, "url" = outra página)
+    nav_title: "Navegar"
+    links:
+      - title: "Sobre mim"
+        section: about
+      - title: "Adultos e idosos"
+        section: help
+      - title: "Psicologia infantil"
+        url: "/psicologia-infantil/"
+      - title: "Como funciona"
+        section: how_it_works
+      - title: "Endereço"
+        section: address
+
+    # Coluna 3: contato (telefone e WhatsApp vêm da seção "contact")
+    contact_title: "Falar comigo"
+    whatsapp_text: "Chamar no WhatsApp"
     social:
-      - label: "Instagram"
+      - label: "@raissafachinellopsi"
         icon: "fab fa-instagram"
         url: "https://www.instagram.com/raissafachinellopsi"
       - label: "Facebook"
         icon: "fab fa-facebook-f"
         url: "https://www.facebook.com/psicologaraissabueno"
+
+    # Linha inferior
+    legal: "Política de Privacidade"
+    crisis_note: "Este site não substitui atendimento de urgência. Em crise, ligue 188 (CVV) ou procure o CAPS ou a UPA mais próximos."

@@ -4,15 +4,36 @@
   --cor-escura:      #{$primary-dark};
   --cor-hover:       #{$primary-darker};
   --cor-suave:       #{$primary-soft};
-  --cor-faixa:       #{$primary-band};
-  --cor-borda:       #{$primary-border};
-  --cor-borda-campo: #{$primary-field};
   --cor-rgb:         #{$primary-rgb};
+
+  --cor-acao:        #{$action};
+  --cor-acao-hover:  #{$action-hover};
+
+  --cor-fundo:       #{$bg};
+  --cor-cartao:      #{$card};
+  --cor-faixa:       #{$band};
+  --cor-pessego:     #{$peach};
+  --cor-noite:       #{$night};
+
+  --cor-texto:       #{$text};
+  --cor-texto-suave: #{$text-soft};
+  --cor-texto-noite: #{$text-on-night};
+  --cor-texto-noite-suave: #{$text-on-night-soft};
+
+  --cor-borda:       #{$border};
+  --cor-borda-campo: #{$field};
 }
 
 body {
   overflow-x: hidden;
+  background-color: $bg;
+  color: $text;
   @include body-font;
+  // Rodapé sempre no fim da tela, mesmo em páginas curtas (404, política)
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  > main { flex: 1 0 auto; }
 }
 
 p { line-height: 1.75; }
@@ -53,6 +74,24 @@ h1, h2, h3, h4, h5, h6 {
 @media (min-width: 768px) {
   .page-section h2.section-heading { font-size: 40px; }
 }
+// Celular/tablet: espaçamento menor e igual em todas as seções
+@media (max-width: 991.98px) {
+  .page-section { padding: 3.5rem 0 3rem; }
+  .page-section h2.section-heading { font-size: 26px; }
+  .page-section h3.section-subheading { margin-bottom: 2rem; }
+}
+
+// Links de âncora (/#secao vindo de outra página) não ficam escondidos sob o menu fixo
+html { scroll-padding-top: var(--nav-h, 90px); }
+
+// Menu aberto no celular: fundo escurecido e página parada
+.nav-backdrop {
+  position: fixed; inset: 0; z-index: 1029;
+  background: rgba(31, 61, 61, .6);
+  opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease;
+}
+body.menu-open { overflow: hidden; }
+body.menu-open .nav-backdrop { opacity: 1; visibility: visible; }
 // Desktop: pelo menos uma tela, centralizado na vertical, mas pode crescer
 @media (min-width: 992px) {
   .page-section {
@@ -64,8 +103,25 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Ritmo de cores da home: areia → sálvia → noite (adultos) → areia → sálvia...
+// ---------------------------------------------------------------------------
 #about,
-#how_it_works { background-color: $gray-100; }
+#how_it_works,
+#contact { background-color: $bg; }
+
+#help,
+#team,
+#address { background-color: $band; }
+
+// "Adultos e idosos": faixa escura, cartões claros por cima
+#services {
+  background-color: $night;
+  h2.section-heading { color: $text-on-night; }
+  h3.section-subheading,
+  .services-intro,
+  .services-note { color: $text-on-night-soft !important; }
+}
 
 // Cor de seleção de texto
 ::selection {

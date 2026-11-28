@@ -1,77 +1,104 @@
 <!-- Footer -->
 {% assign f = site.data.sitetext[site.locale].footer %}
+{% assign c = site.data.sitetext[site.locale].contact %}
+{% assign h = site.data.sitetext[site.locale].header %}
+{% if page.url == '/' %}{% assign f_prefix = '' %}{% else %}{% assign f_prefix = '/' | relative_url %}{% endif %}
 <footer class="footer" id="footer">
   <div class="container">
-    <div class="row align-items-center">
+    <div class="footer-grid">
 
-      <div class="col-md-5 footer-col footer-info">
-        <span class="copyright d-block">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}</span>
-        {% if f.credentials %}
-        <span class="copyright d-block footer-credentials">{{ f.credentials }}</span>
-        {% endif %}
+      <!-- Apresentação -->
+      <div class="footer-about">
+        <a class="footer-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        {% if f.description %}<p class="footer-text">{{ f.description }}</p>{% endif %}
+        {% if f.credentials %}<p class="footer-muted">{{ f.credentials }}</p>{% endif %}
       </div>
 
-      <!-- Redes sociais -->
-      <div class="col-md-3 footer-col">
-        {% if f.social %}
-        <ul class="list-inline social-buttons footer-social">
-          {% for link in f.social %}
-          {% if link.url %}
-          <li class="list-inline-item">
-            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"
-               aria-label="{{ link.label | default: link.icon }}">
-              <i class="{{ link.icon }}" aria-hidden="true"></i>
-            </a>
+      <!-- Navegação -->
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <h2 class="footer-title">{{ f.nav_title | default: "Navegar" }}</h2>
+        <ul class="footer-list">
+          {% for link in f.links %}
+          <li>
+            {% if link.url %}
+              <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
+            {% else %}
+              <a class="js-scroll-trigger" href="{{ f_prefix }}#{{ link.section }}">{{ link.title }}</a>
+            {% endif %}
           </li>
-          {% endif %}
           {% endfor %}
         </ul>
+      </nav>
+
+      <!-- Contato -->
+      <div class="footer-contact">
+        <h2 class="footer-title">{{ f.contact_title | default: "Falar comigo" }}</h2>
+        <ul class="footer-list footer-list-icons">
+          {% if c.phone_display %}
+          <li><a href="{{ c.phone_link }}"><i class="fas fa-phone-alt" aria-hidden="true"></i> {{ c.phone_display }}</a></li>
+          {% endif %}
+          {% for s in f.social %}
+          <li>
+            <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">
+              <i class="{{ s.icon }}" aria-hidden="true"></i> {{ s.label }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if c.whatsapp_link %}
+        <a class="btn footer-cta" href="{{ c.whatsapp_link }}" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> {{ f.whatsapp_text | default: "Chamar no WhatsApp" }}
+        </a>
         {% endif %}
       </div>
 
-      <!-- Legal -->
-      <div class="col-md-4 footer-col footer-legal">
-        <ul class="list-inline quicklinks">
-          <li class="list-inline-item">
-            <a href="{{ '/legal' | relative_url }}">{{ f.legal | default: "Política de Privacidade" }}</a>
-          </li>
-        </ul>
-      </div>
+    </div>
 
+    <!-- Linha inferior -->
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ site.title }} ·
+        <a href="{{ '/legal' | relative_url }}">{{ f.legal | default: "Política de Privacidade" }}</a></p>
+      {% if f.crisis_note %}<p class="footer-crisis">{{ f.crisis_note }}</p>{% endif %}
     </div>
   </div>
 </footer>
 
 <style>
-  .footer { background-color: #fff; border-top: 1px solid var(--cor-borda, #e3eeee); padding: 1.75rem 0; }
-  .footer .copyright { line-height: 1.6; }
-  .footer .footer-credentials { font-size: .85rem; color: #5b6770; }
+  .footer { background: var(--cor-noite); color: var(--cor-texto-noite-suave);
+            padding: 4rem 0 1.75rem; text-align: left; }
+  .footer a { color: var(--cor-texto-noite-suave); text-decoration: none; transition: color .2s ease; }
+  .footer a:hover, .footer a:focus { color: var(--cor-texto-noite); text-decoration: underline; }
 
-  .footer .footer-col { text-align: center; margin: .35rem 0; }
-  @media (min-width: 768px) {
-    .footer .footer-info { text-align: left; }
-    .footer .footer-legal { text-align: right; }
-  }
+  .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
 
-  .footer ul.social-buttons { margin: 0; }
-  .footer ul.social-buttons li a { width: 42px; height: 42px; line-height: 42px;
-                                   font-size: 18px; text-align: center; }
-  .footer ul.quicklinks { margin: 0; line-height: 1.6; }
-  .footer ul.quicklinks a { color: var(--cor-escura, #266a6a); text-decoration: underline; }
+  .footer .footer-brand { display: inline-block; margin-bottom: 1rem; color: var(--cor-texto-noite);
+                          font-family: "Kaushan Script", cursive; font-size: 1.6rem; line-height: 1.2; }
+  .footer .footer-brand:hover { color: var(--cor-texto-noite); text-decoration: none; }
+  .footer-text { max-width: 340px; margin-bottom: .75rem; line-height: 1.7; }
+  .footer-muted { margin: 0; font-size: .9rem; opacity: .85; }
+
+  .footer-title { font-family: 'Montserrat', sans-serif; font-size: .95rem; font-weight: 700;
+                  letter-spacing: .04em; text-transform: none; color: var(--cor-texto-noite);
+                  margin: .35rem 0 1.1rem; }
+  .footer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .footer-list-icons a { display: inline-flex; align-items: center; gap: .65rem; }
+  .footer-list-icons i { width: 1.1rem; text-align: center; }
+
+  .footer .footer-cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem;
+                        padding: .7rem 1.4rem; border-radius: 999px; font-size: .95rem;
+                        background: var(--cor-acao); color: #fff; }
+  .footer .footer-cta:hover, .footer .footer-cta:focus { background: var(--cor-acao-hover); color: #fff;
+                                                        text-decoration: none; }
+
+  .footer-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12);
+                   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
+                   font-size: .85rem; }
+  .footer-bottom p { margin: 0; line-height: 1.6; }
+  .footer-bottom a { text-decoration: underline; }
+  .footer-crisis { max-width: 560px; }
+  @media (min-width: 768px) { .footer-crisis { text-align: right; } }
+  /* Celular: espaço para o botão flutuante do WhatsApp não cobrir o texto */
+  @media (max-width: 767.98px) { .footer { padding-bottom: 6rem; } }
 </style>
-
-{% if page.layout == "page" %}
-<script>
-  fixPageShort();
-  function fixPageShort() {
-    if (window.innerHeight > document.body.offsetHeight) {
-      document.getElementById("footer").style.position = "fixed";
-      document.getElementById("footer").style.bottom = 0;
-      document.getElementById("footer").style.right = 0;
-      document.getElementById("footer").style.left = 0;
-      document.getElementById("footer").style.width = "100%";
-    }
-  }
-</script>
-{% endif %}
 <!-- End Footer -->

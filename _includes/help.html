@@ -10,18 +10,40 @@
       {% if t.intro %}<p class="help-intro">{{ t.intro }}</p>{% endif %}
     </div>
 
-    <div class="help-grid">
+    <div class="help-grid" id="help-grid">
       {% for item in t.items %}
       <article class="help-card">
-        <span class="help-icon" aria-hidden="true"><i class="{{ item.icon | default: "fas fa-heart" }}"></i></span>
-        <h4 class="help-title">{{ item.title }}</h4>
-        <p class="help-label">Você pode se identificar se vive:</p>
-        <p class="help-signs">{{ item.signs }}</p>
-        <p class="help-label">Na psicoterapia:</p>
-        <p class="help-therapy">{{ item.therapy }}</p>
+        <h4 class="help-title">
+          <button type="button" class="help-toggle" aria-expanded="false" aria-controls="help-body-{{ forloop.index }}">
+            <span class="help-icon" aria-hidden="true"><i class="{{ item.icon | default: "fas fa-heart" }}"></i></span>
+            <span class="help-title-text">{{ item.title }}</span>
+            <i class="fas fa-chevron-down help-chevron" aria-hidden="true"></i>
+          </button>
+        </h4>
+        <div class="help-body" id="help-body-{{ forloop.index }}">
+          <p class="help-label">Você pode se identificar se vive:</p>
+          <p class="help-signs">{{ item.signs }}</p>
+          <p class="help-label">Na psicoterapia:</p>
+          <p class="help-therapy">{{ item.therapy }}</p>
+        </div>
       </article>
       {% endfor %}
     </div>
+    <script>
+      /* Celular: cartões viram sanfona (título visível, texto abre ao tocar). Desktop: tudo aberto. */
+      (function () {
+        var grid = document.getElementById("help-grid");
+        var mobile = window.matchMedia("(max-width: 767.98px)");
+        grid.classList.add("is-accordion");
+        grid.addEventListener("click", function (e) {
+          var btn = e.target.closest(".help-toggle");
+          if (!btn || !mobile.matches) { return; }
+          var open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", open);
+          btn.closest(".help-card").classList.toggle("is-open", open);
+        });
+      })();
+    </script>
 
     {% if t.note %}<p class="help-note">{{ t.note }}</p>{% endif %}
 
@@ -41,36 +63,55 @@
 </section>
 
 <style>
-  .help-section { background: var(--cor-faixa, #f1f8f8); }
+  .help-section { background: var(--cor-faixa); }
 
   .help-intro { max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;
-                line-height: 1.8; color: #3d4852; }
+                line-height: 1.8; color: var(--cor-texto); }
 
   .help-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem;
                max-width: 1050px; margin: 3rem auto 0; }
   @media (min-width: 768px) { .help-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 992px) { .help-grid { grid-template-columns: repeat(3, 1fr); } }
 
-  .help-card { background: #fff; border: 1px solid var(--cor-borda, #e3eeee); border-radius: 16px;
+  .help-card { background: #fff; border: 1px solid var(--cor-borda); border-radius: 16px;
                padding: 2rem 1.6rem; text-align: left;
-               box-shadow: 0 2px 12px rgba(var(--cor-rgb, 47, 127, 127), .08); }
-  .help-icon { width: 52px; height: 52px; border-radius: 50%; display: flex;
-               align-items: center; justify-content: center; margin-bottom: 1rem;
-               background: var(--cor-suave, #e6f4f4); color: var(--cor-escura, #266a6a);
+               box-shadow: 0 2px 12px rgba(var(--cor-rgb), .08); }
+  .help-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; flex: 0 0 auto;
+               align-items: center; justify-content: center;
+               background: var(--cor-suave); color: var(--cor-escura);
                font-size: 1.25rem; }
-  .help-title { font-size: 1.2rem; color: var(--cor-escura, #266a6a); margin-bottom: 1rem; }
+  .help-title { font-size: 1.2rem; color: var(--cor-escura); margin-bottom: 1rem; }
+  .help-toggle { all: unset; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
+                 width: 100%; cursor: default; font: inherit; color: inherit; }
+  .help-chevron { display: none; }
+
+  /* Celular: sanfona */
+  @media (max-width: 767.98px) {
+    .help-grid { gap: .75rem; margin-top: 2rem; }
+    .help-card { padding: 0; }
+    .help-title { margin: 0; font-size: 1.05rem; }
+    .help-toggle { flex-direction: row; align-items: center; gap: .9rem; padding: 1rem 1.1rem;
+                   box-sizing: border-box; cursor: pointer; }
+    .help-toggle:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: -2px; border-radius: 16px; }
+    .help-icon { width: 42px; height: 42px; font-size: 1.05rem; }
+    .help-title-text { flex: 1; }
+    .help-chevron { display: inline-block; color: var(--cor-principal); transition: transform .2s ease; }
+    .help-card.is-open .help-chevron { transform: rotate(180deg); }
+    .help-body { padding: 0 1.1rem 1.1rem; }
+    .is-accordion .help-card:not(.is-open) .help-body { display: none; }
+  }
   .help-label { margin: 0 0 .2rem; font-size: .8rem; font-weight: 700; letter-spacing: .04em;
-                text-transform: uppercase; color: var(--cor-principal, #2f7f7f); }
-  .help-signs, .help-therapy { margin: 0 0 1rem; font-size: 1rem; line-height: 1.7; color: #3d4852; }
+                text-transform: uppercase; color: var(--cor-principal); }
+  .help-signs, .help-therapy { margin: 0 0 1rem; font-size: 1rem; line-height: 1.7; color: var(--cor-texto); }
   .help-therapy { margin-bottom: 0; }
 
   .help-note { max-width: 700px; margin: 2rem auto 0; text-align: center;
-               font-size: 1rem; line-height: 1.7; color: #3d4852; }
+               font-size: 1rem; line-height: 1.7; color: var(--cor-texto); }
   .help-cta-wrap { margin-top: 1.75rem; }
   .help-urgent { max-width: 700px; margin: 2rem auto 0; padding: .9rem 1.1rem; text-align: center;
-                 font-size: .92rem; line-height: 1.6; color: #5b6770; background: #fff;
-                 border: 1px solid var(--cor-borda, #e3eeee); border-radius: 12px; }
-  .help-urgent i { color: var(--cor-principal, #2f7f7f); margin-right: .35rem; }
+                 font-size: .92rem; line-height: 1.6; color: var(--cor-texto-suave); background: #fff;
+                 border: 1px solid var(--cor-borda); border-radius: 12px; }
+  .help-urgent i { color: var(--cor-principal); margin-right: .35rem; }
 </style>
 {% endif %}
 <!-- End Help -->

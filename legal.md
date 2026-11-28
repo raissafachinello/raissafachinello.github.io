@@ -5,12 +5,12 @@ description: Como este site trata os dados de quem entra em contato com a psicó
 ---
 
 <style>
-  .legal { max-width: 760px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; color: #3d4852; }
-  .legal h2 { font-size: 1.25rem; text-transform: none; color: var(--cor-escura, #266a6a); margin: 2.25rem 0 .75rem; }
+  .legal { max-width: 760px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; color: var(--cor-texto); }
+  .legal h2 { font-size: 1.25rem; text-transform: none; color: var(--cor-escura); margin: 2.25rem 0 .75rem; }
   .legal ul { padding-left: 1.25rem; }
   .legal li { margin-bottom: .4rem; }
-  .legal .legal-date { font-size: .95rem; color: #5b6770; }
-  .legal .legal-box { background: var(--cor-faixa, #f1f8f8); border-radius: 12px; padding: 1rem 1.25rem; }
+  .legal .legal-date { font-size: .95rem; color: var(--cor-texto-suave); }
+  .legal .legal-box { background: var(--cor-faixa); border-radius: 12px; padding: 1rem 1.25rem; }
 </style>
 
 <div class="legal col-lg-12 text-center">

@@ -39,24 +39,24 @@
 </section>
 
 <style>
-  #team { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; }
+  @media (min-width: 992px) { #team { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; } }
   #team > .container { width: 100%; }
 
   .social-card { max-width: 560px; margin: 2.5rem auto 0; padding: 2.5rem 2rem;
-                 background: #fff; border: 1px solid #e3eeee; border-radius: 16px;
-                 box-shadow: 0 2px 12px rgba(74,168,168,.08); text-align: center; }
+                 background: #fff; border: 1px solid var(--cor-borda); border-radius: 16px;
+                 box-shadow: 0 2px 12px rgba(var(--cor-rgb), .08); text-align: center; }
   .social-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
-                   border: 4px solid #e6f4f4; margin-bottom: 1rem; }
-  .social-name { margin: 0; font-size: 1.4rem; color: #2f7f7f; }
-  .social-role { margin: .25rem 0 1.25rem; color: #5b6770; }
-  .social-subtext p { font-size: 1.05rem; line-height: 1.7; color: #3d4852; margin-bottom: 1.5rem; }
+                   border: 4px solid var(--cor-suave); margin-bottom: 1rem; }
+  .social-name { margin: 0; font-size: 1.4rem; color: var(--cor-principal); }
+  .social-role { margin: .25rem 0 1.25rem; color: var(--cor-texto-suave); }
+  .social-subtext p { font-size: 1.05rem; line-height: 1.7; color: var(--cor-texto); margin-bottom: 1.5rem; }
 
   .social-list { list-style: none; padding: 0; margin: 0; display: flex;
                  flex-wrap: wrap; justify-content: center; gap: .75rem; }
   .social-btn { display: inline-flex; align-items: center; gap: .6rem;
                 padding: .65rem 1.25rem; border-radius: 999px; text-decoration: none;
-                background: #4aa8a8; color: #fff; font-weight: 600;
+                background: var(--cor-principal); color: #fff; font-weight: 600;
                 transition: background .2s ease, transform .2s ease; }
-  .social-btn:hover { background: #3f9a9a; color: #fff; transform: translateY(-2px); }
+  .social-btn:hover { background: var(--cor-principal); color: #fff; transform: translateY(-2px); }
 </style>
 <!-- End Team -->

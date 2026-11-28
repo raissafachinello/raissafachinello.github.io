@@ -31,10 +31,10 @@
                         z-index: 1030; display: inline-flex; align-items: center; gap: .5rem;
                         min-width: 56px; height: 56px; padding: 0 1rem; border-radius: 999px;
                         justify-content: center; font-size: 1.7rem; text-decoration: none;
-                        background: var(--cor-principal, #a65a47); color: #fff;
+                        background: var(--cor-acao, #a65a47); color: #fff;
                         box-shadow: 0 6px 18px rgba(0,0,0,.25);
                         transition: transform .2s ease, background .2s ease; }
-      .whatsapp-float:hover { color: #fff; background: var(--cor-hover, #733d2f); transform: translateY(-2px); }
+      .whatsapp-float:hover { color: #fff; background: var(--cor-acao-hover, #8a4a3a); transform: translateY(-2px); }
       .whatsapp-float-label { display: none; font-size: 1rem; font-weight: 600; }
       @media (min-width: 768px) { .whatsapp-float-label { display: inline; } }
       @media print { .whatsapp-float { display: none; } }
@@ -44,14 +44,11 @@
     <script src="{{ '/assets/js/jquery.min.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
 
-    <!-- Plugin JavaScript -->
-    <script src="{{ '/assets/js/jquery.easing.min.js' | relative_url }}"></script>
-
     <!-- Contact form JavaScript -->
     <script src="{{ '/assets/js/jqBootstrapValidation.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/contact_me.js' | relative_url }}"></script>
 
-    <!-- Custom scripts for this template -->
-    <script src="{{ '/assets/js/agency.min.js' | relative_url }}"></script>
+    <!-- Navegação (menu, rolagem suave, destaque da seção atual) -->
+    <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
   </body>
 </html>
