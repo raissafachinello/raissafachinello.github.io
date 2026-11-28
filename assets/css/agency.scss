@@ -1,31 +1,23 @@
 ---
 ---
 @charset "utf-8";
-// Core variables and mixins
-@import "base/variables.scss";
-@import "base/mixins.scss";
 
-// Custom colors
-$primary: $default-color !default;
+// Variáveis e mixins
+@import "base/variables";
+@import "base/mixins";
 
-// Custom Images
+// Imagens (o Liquid só é processado neste arquivo)
 $header-image: "{{ site.data.style.header-image }}";
 $contact-image: "{{ site.data.style.contact-image }}";
 
-// Global CSS
-@import "base/page.scss";
+// Global
+@import "base/page";
 
-// Components
-@import "components/buttons.scss";
-@import "components/navbar.scss";
-@import "components/client-scroll.scss";
+// Componentes
+@import "components/buttons";
+@import "components/navbar";
 
 // Layout
-@import "layout/masthead.scss";
-@import "layout/services.scss";
-@import "layout/timeline.scss";
-@import "layout/team.scss";
-@import "layout/contact.scss";
-@import "layout/footer.scss";
-@import "layout/about.scss";
-@import "layout/how_it_works.scss";
+@import "layout/masthead";
+@import "layout/contact";
+@import "layout/footer";

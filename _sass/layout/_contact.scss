@@ -1,68 +1,20 @@
-// Styling for the contact section
+$contact-image: "" !default;
+
 section#contact {
   background-color: $gray-100;
-  background-image: url("#{$contact-image}");
   background-repeat: no-repeat;
   background-position: center;
-  .section-heading {
-    color: $default-color;
+  @if $contact-image != "" {
+    background-image: url("#{$contact-image}");
   }
+  .section-heading { color: $primary; }
   .form-control:focus {
     border-color: $primary;
     box-shadow: none;
   }
-  ::-webkit-input-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
-  }
-  :-moz-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
-  }
-  ::-moz-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
-  }
-  :-ms-input-placeholder {
-    font-weight: 700;
-    color: $gray-400;
+  ::placeholder {
+    font-weight: 400;
+    color: $gray-600;
     @include heading-font;
   }
 }
-
-@media (min-width: 300px) {
-  .form-group {
-    margin-bottom: 25px;
-    font-size: 2em;
-    input,
-    textarea {
-      padding: 5px;
-    }
-    input.form-control {
-      height: auto;
-    }
-    textarea.form-control {
-      height: 8em;
-    }
-  }
-}
-@media (min-width: 768px) {
-  .form-group {
-    margin-bottom: 25px;
-    font-size: 16px;
-    input,
-    textarea {
-      padding: 20px;
-    }
-    input.form-control {
-      height: auto;
-    }
-    textarea.form-control {
-      height: 248px;
-    }
-  }
-}
-

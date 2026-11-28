@@ -1,40 +1,65 @@
 <!-- Footer -->
-<footer class="footer" id="footer" style="background-color: white">
+{% assign f = site.data.sitetext[site.locale].footer %}
+<footer class="footer" id="footer">
   <div class="container">
     <div class="row align-items-center">
-      <div class="col-md-4">
-        <span class="copyright"
-          >Copyright &copy; {{ site.title }} {{ 'now' | date: "%Y" }}</span
-        >
+
+      <div class="col-md-5 footer-col footer-info">
+        <span class="copyright d-block">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}</span>
+        {% if f.credentials %}
+        <span class="copyright d-block footer-credentials">{{ f.credentials }}</span>
+        {% endif %}
       </div>
-      <!-- Social Media -->
-      <div class="col-md-4">
-        <!-- <ul class="list-inline social-buttons">
-          {% for link in site.data.sitetext[site.locale].footer.social %}
+
+      <!-- Redes sociais -->
+      <div class="col-md-3 footer-col">
+        {% if f.social %}
+        <ul class="list-inline social-buttons footer-social">
+          {% for link in f.social %}
+          {% if link.url %}
           <li class="list-inline-item">
-            {% if link.url %}
-            <a href="{{ link.url }}">
-              {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"
+               aria-label="{{ link.label | default: link.icon }}">
+              <i class="{{ link.icon }}" aria-hidden="true"></i>
             </a>
-            {% endif %}
           </li>
+          {% endif %}
           {% endfor %}
-        </ul> -->
+        </ul>
+        {% endif %}
       </div>
+
       <!-- Legal -->
-      <div class="col-md-4">
+      <div class="col-md-4 footer-col footer-legal">
         <ul class="list-inline quicklinks">
           <li class="list-inline-item">
-            <a href="legal"
-              >{{ site.data.sitetext[site.locale].footer.legal | default:
-              "Privacy Policy" }}</a
-            >
+            <a href="{{ '/legal' | relative_url }}">{{ f.legal | default: "Política de Privacidade" }}</a>
           </li>
         </ul>
       </div>
+
     </div>
   </div>
 </footer>
+
+<style>
+  .footer { background-color: #fff; border-top: 1px solid var(--cor-borda, #e3eeee); padding: 1.75rem 0; }
+  .footer .copyright { line-height: 1.6; }
+  .footer .footer-credentials { font-size: .85rem; color: #5b6770; }
+
+  .footer .footer-col { text-align: center; margin: .35rem 0; }
+  @media (min-width: 768px) {
+    .footer .footer-info { text-align: left; }
+    .footer .footer-legal { text-align: right; }
+  }
+
+  .footer ul.social-buttons { margin: 0; }
+  .footer ul.social-buttons li a { width: 42px; height: 42px; line-height: 42px;
+                                   font-size: 18px; text-align: center; }
+  .footer ul.quicklinks { margin: 0; line-height: 1.6; }
+  .footer ul.quicklinks a { color: var(--cor-escura, #266a6a); text-decoration: underline; }
+</style>
+
 {% if page.layout == "page" %}
 <script>
   fixPageShort();

@@ -1,32 +1,61 @@
 <!DOCTYPE html>
-<html lang="{{ site.locale | slice: 0,2 | default: "en" }}">
+<html lang="pt-BR">
 
   {% include head.html %}
 
   <body id="page-top">
-	  <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
 
-
+    <main id="main-content">
       {{ content }}
+    </main>
 
-	  {% include footer.html %}
+    {% include footer.html %}
 
-	  <!-- Bootstrap core JavaScript -->
-	  <script src="assets/js/jquery.min.js"></script>
-	  <script src="assets/js/bootstrap.bundle.min.js"></script>
+    {% assign wa_link = site.data.sitetext[site.locale].contact.whatsapp_link %}
+    {% if wa_link %}
+    <a class="whatsapp-float" href="{{ wa_link }}" target="_blank" rel="noopener noreferrer"
+       aria-label="Agendar atendimento pelo WhatsApp" title="Agendar atendimento pelo WhatsApp">
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+      <span class="whatsapp-float-label">Agendar</span>
+    </a>
+    {% endif %}
 
-	  <!-- Plugin JavaScript -->
-	  <script src="assets/js/jquery.easing.min.js"></script>
+    <style>
+      .skip-link { position: absolute; left: -9999px; top: 0; z-index: 2000;
+                   background: #fff; color: #333; padding: .75rem 1rem; }
+      .skip-link:focus { left: 1rem; top: 1rem; }
 
-	  <!-- Contact form JavaScript -->
-	  <script src="assets/js/jqBootstrapValidation.js"></script>
-	  <script src="assets/js/contact_me.js"></script>
+      .whatsapp-float { position: fixed; right: 1rem;
+                        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+                        z-index: 1030; display: inline-flex; align-items: center; gap: .5rem;
+                        min-width: 56px; height: 56px; padding: 0 1rem; border-radius: 999px;
+                        justify-content: center; font-size: 1.7rem; text-decoration: none;
+                        background: var(--cor-principal, #a65a47); color: #fff;
+                        box-shadow: 0 6px 18px rgba(0,0,0,.25);
+                        transition: transform .2s ease, background .2s ease; }
+      .whatsapp-float:hover { color: #fff; background: var(--cor-hover, #733d2f); transform: translateY(-2px); }
+      .whatsapp-float-label { display: none; font-size: 1rem; font-weight: 600; }
+      @media (min-width: 768px) { .whatsapp-float-label { display: inline; } }
+      @media print { .whatsapp-float { display: none; } }
+    </style>
 
-	  <!-- Custom scripts for this template -->
-	  <script src="assets/js/agency.min.js"></script>	    
+    <!-- Bootstrap core JavaScript -->
+    <script src="{{ '/assets/js/jquery.min.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
 
-	  <script type="text/javascript"> 
-		ChangeIt();
-	  </script> 
+    <!-- Plugin JavaScript -->
+    <script src="{{ '/assets/js/jquery.easing.min.js' | relative_url }}"></script>
+
+    <!-- Contact form JavaScript -->
+    <script src="{{ '/assets/js/jqBootstrapValidation.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/contact_me.js' | relative_url }}"></script>
+
+    <!-- Custom scripts for this template -->
+    <script src="{{ '/assets/js/agency.min.js' | relative_url }}"></script>
+
+    <script type="text/javascript">
+      ChangeIt();
+    </script>
   </body>
 </html>

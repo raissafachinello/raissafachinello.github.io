@@ -1,29 +1,106 @@
 <!-- Services -->
-  <section class="page-section" id="{{ site.data.sitetext[site.locale].services.section | default: "services" }}">
-    <div class="container container-center">
-	
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <h2 class="section-heading text-uppercase">{{ site.data.sitetext[site.locale].services.title | default: "Services" }}</h2>
-          {% if site.data.sitetext[site.locale].services.text %}
-		  <h3 class="section-subheading text-muted">{{ site.data.sitetext[site.locale].services.text }}</h3>
-		  {% endif %}
-        </div>
-      </div>
-	  
-      <div class="row text-center">
-	  {% for service in site.data.sitetext[site.locale].services.list %}
-        <div class="col-md-4">
-          <span class="fa-stack fa-4x">
-            <i class="fas fa-circle fa-stack-2x text-primary"></i>
-            <i class="{{ service.icon | default: "fas fa-shopping-cart" }} fa-stack-1x fa-inverse"></i>
-          </span>
-          <h4 class="service-heading">{{ service.title | markdownify }}</h4>
-          {% if service.desc %}<div class="text-muted service-description">{{ service.desc | markdownify }}</div>{% endif %}
-        </div>
-	  {% endfor %}
-      </div>
-	  
+{% assign t = site.data.sitetext[site.locale].services %}
+<section class="page-section" id="{{ t.section | default: "services" }}">
+  <div class="container">
+
+    <div class="text-center">
+      <h2 class="section-heading text-uppercase">{{ t.title | default: "Services" }}</h2>
+      {% if t.text %}<h3 class="section-subheading text-muted">{{ t.text }}</h3>{% endif %}
+      {% if t.intro %}<p class="services-intro">{{ t.intro }}</p>{% endif %}
     </div>
-  </section>
+
+    <div class="services-grid">
+      {% for service in t.list %}
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true">
+          <i class="{{ service.icon | default: "fas fa-circle" }}"></i>
+        </span>
+        <h4 class="service-heading">{{ service.title | strip_html }}</h4>
+        {% if service.desc %}
+        <div class="service-description">{{ service.desc | markdownify }}</div>
+        {% endif %}
+        {% if service.details %}
+        <ul class="service-details">
+          {% for d in service.details %}<li>{{ d }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if service.link %}
+        <a class="service-link" href="{{ service.link }}">
+          {{ service.link_text | default: "Saiba mais" }} <span aria-hidden="true">→</span>
+        </a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if t.steps %}
+    <div class="services-steps">
+      {% if t.steps_title %}<h3 class="steps-title">{{ t.steps_title }}</h3>{% endif %}
+      <ol class="steps-list">
+        {% for step in t.steps %}
+        <li class="step">
+          <span class="step-number">{{ forloop.index }}</span>
+          <strong class="step-title">{{ step.title }}</strong>
+          <p class="step-desc">{{ step.desc }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+
+    {% if t.note %}<p class="services-note">{{ t.note }}</p>{% endif %}
+
+  </div>
+</section>
+
+<style>
+  #services { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; }
+  #services > .container { width: 100%; }
+
+  .services-intro { max-width: 640px; margin: 1rem auto 0; font-size: 1.1rem;
+                    line-height: 1.8; color: #3d4852; }
+
+  .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+                   max-width: 1000px; margin: 3rem auto 0; }
+  @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .service-card { display: flex; flex-direction: column; align-items: center; text-align: center;
+                  background: #fff; border: 1px solid #e3eeee; border-radius: 16px;
+                  padding: 2.25rem 1.75rem; box-shadow: 0 2px 12px rgba(74,168,168,.08);
+                  transition: transform .2s ease, box-shadow .2s ease; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(74,168,168,.18); }
+
+  .service-icon { width: 72px; height: 72px; border-radius: 50%; display: flex;
+                  align-items: center; justify-content: center; margin-bottom: 1.25rem;
+                  background: #e6f4f4; color: #3f9a9a; font-size: 1.8rem; }
+  .service-heading { font-size: 1.25rem; margin-bottom: .75rem; color: #2f7f7f; }
+  .service-description { font-size: 1rem; line-height: 1.7; color: #3d4852; }
+  .service-description p { margin-bottom: 0; }
+
+  .service-details { list-style: none; padding: 0; margin: 1.25rem 0 0; width: 100%;
+                     text-align: left; border-top: 1px solid #e3eeee; padding-top: 1.1rem;
+                     flex-grow: 1; }
+  .service-details li { position: relative; padding-left: 1.5rem; margin-bottom: .55rem;
+                        font-size: .95rem; line-height: 1.5; color: #3d4852; }
+  .service-details li::before { content: "✓"; position: absolute; left: 0;
+                                color: #3f9a9a; font-weight: 700; }
+
+  .service-link { margin-top: 1.5rem; font-weight: 600; color: #3f9a9a; text-decoration: none; }
+  .service-link:hover { color: #2f7f7f; text-decoration: underline; }
+
+  .services-steps { max-width: 1000px; margin: 3.5rem auto 0; padding: 2.5rem 2rem;
+                    background: #f1f8f8; border-radius: 16px; text-align: center; }
+  .steps-title { font-size: 1.35rem; color: #2f7f7f; margin-bottom: 1.75rem; }
+  .steps-list { list-style: none; padding: 0; margin: 0; display: grid;
+                grid-template-columns: 1fr; gap: 1.75rem; }
+  @media (min-width: 768px) { .steps-list { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .step-number { display: inline-flex; align-items: center; justify-content: center;
+                 width: 40px; height: 40px; border-radius: 50%; background: #4aa8a8;
+                 color: #fff; font-weight: 700; margin-bottom: .75rem; }
+  .step-title { display: block; color: #2f7f7f; margin-bottom: .4rem; }
+  .step-desc { margin: 0; font-size: .97rem; line-height: 1.6; color: #3d4852; }
+
+  .services-note { max-width: 700px; margin: 2rem auto 0; text-align: center;
+                   font-size: .95rem; line-height: 1.7; color: #5b6770; }
+</style>
 <!-- End Services -->

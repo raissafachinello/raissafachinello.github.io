@@ -1,100 +1,222 @@
-#
-# Work based on https://github.com/mmistakes/minimal-mistakes/blob/master/_data/ui-text.yml
-#
-# Configuration: Add to _config.yml
-# locale: "en-US"  [YOUR PREFERRED LOCALE]
-#
-# How to use:
-# {{ site.data.ui-text[site.locale].<var_name> | default: 'text' }}
+en-US:
 
-# English (default)
-# -----------------
-en: &DEFAULT_EN
   header:
-    title:
-    text: Raíssa Bueno Fachinello
-    sub_text: Psicóloga Cliníca - CRP 08/20509
-    button: Saiba mais
-    whatsapp-url: https://api.whatsapp.com/send?phone=5544998053627&text=Ol%C3%A1%20Raissa,%20gostaria%20de%20agendar%20um%20atendimento
-    buttonlink: "#about"
-
-  services:
-    title: "Serviços"
-    text: ""
-    section: services
-    list:
-      - title: "Atendimento presencial"
-        desc: "Atendimento sob agendamento prévio, no consultório, com conforto e privacidade, seguindo os protocolos de segurança para prevenção da COVID-19."
-        icon: fas fa-user
-      - title: "Atendimento on-line"
-        desc: "Atendimento sob agendamento prévio, via Internet, caso você não possa se deslocar ao consultório por algum motivo."
-        icon: fas fa-laptop
-      - title: "Palestras"
-        desc: "Apresentações e workshops para pequenos grupos sobre temas específicos, relacionados à saúde mental, relacionamentos e qualidade de vida. "
-        icon: fas fa-bullhorn
-
-  how_it_works:
-    title: "Como funciona a psicoterapia:"
-    text: ""
-    body: "A minha forma de ver e entender o ser humano é baseada na Teoria Psicanalítica e eu a utilizo como teoria e técnica nos meus atendimentos.<br><br>A psicoterapia psicanalítica busca investigar as origens dos sofrimentos psíquicos através de uma interpretação do Inconsciente. Para isso, utilizamos a palavra como ferramenta de trabalho.<br><br>Em uma sessão de psicoterapia psicanalítica o paciente diz o que está sentindo e o terapeuta o ajuda a interpretar e a investigar as origens e possíveis vias de transformação do sofrimento. Isso não significa que vamos \"apenas conversar\" durante as sessões. A escuta do psicoterapeuta é treinada e baseada em métodos consolidados cientificamente, para que haja possibilidade de intervenção responsável.<br><br>É importante deixar claro que o trabalho do psicoterapeuta é orientado pelo Código de Ética Profissional do Psicólogo, que deve garantir o sigilo de tudo o que é dito e produzido durante as sessões, além de orientar a conduta ética do profissional em relação ao seu paciente.<br><br>Para que o tratamento seja satisfatório, iremos nos encontrar ao menos 1 vez por semana, em sessões de aproximadamente 50 minutos."
-    section: how_it_works
+    sub_text: "Psicóloga Clínica - CRP 08/20509"
+    hero_title: "Psicóloga clínica em Maringá"
+    hero_text: "Psicoterapia psicanalítica para crianças, adolescentes, adultos e idosos, com acolhimento e sigilo."
+    hero_cta: "Agendar atendimento"
+    hero_secondary: "Conheça meu trabalho"
 
   about:
-    title: "Sobre mim:"
-    text: ""
-    body: "Meu nome é <b>Raíssa Bueno Fachinello</b>, sou psicóloga clínica, especialista em Neuropsicologia e pós graduanda em Psicoterapia Psicanalítica Contemporânea. Trabalho com atendimento clínico, com a abordagem psicanalítica, desde 2014, atendendo adultos e idosos com as mais diferentes demandas que surgem nos consultórios: ansiedade, depressão, dificuldades nos relacionamentos, dúvidas e dificuldades em relação ao trabalho e à profissão, dúvidas e \"crises\" relacionadas ao envelhecimento, etc. "
     section: about
+    title: "Sobre mim"
+    role: "Psicóloga clínica · CRP 08/20509"
+    photo: /assets/img/team/raissa.jpg
+    photo_alt: "Raíssa Bueno Fachinello, psicóloga clínica"
+    intro: |
+      Sou **Raíssa Bueno Fachinello**, psicóloga clínica. Atendo crianças, adolescentes, adultos e idosos, com abordagem psicanalítica, desde 2014.
+
+      Sou especialista em Neuropsicologia e pós-graduada em Psicoterapia Psicanalítica Contemporânea.
+
+      No consultório, recebo pessoas de diferentes idades, com demandas muito diversas, como:
+    tags:
+      - Ansiedade
+      - Depressão
+      - Dificuldades nos relacionamentos
+      - Trabalho e profissão
+      - Envelhecimento e suas crises
+      - Desenvolvimento e comportamento infantil
+    cta_text: "Veja como posso ajudar"
+    cta_link: "#help"
+
+  help:
+    section: help
+    title: "Como posso ajudar"
+    text: "Algumas situações que costumam levar as pessoas à psicoterapia."
+    intro: "Cada pessoa vive o sofrimento de um jeito. Se você se reconhece em alguma das situações abaixo, ou em outra diferente, a psicoterapia é um espaço para conversar sobre isso. Esta lista não é um diagnóstico."
+    items:
+      - title: "Ansiedade e estresse"
+        icon: "fas fa-cloud"
+        signs: "Preocupação constante, dificuldade para relaxar ou dormir, sensação de estar sempre em alerta ou sobrecarregado(a)."
+        therapy: "Há um espaço para compreender o que está por trás dessa inquietação e encontrar outras formas de lidar com ela."
+
+      - title: "Tristeza e depressão"
+        icon: "fas fa-heart"
+        signs: "Desânimo, perda de interesse pelas coisas, cansaço, sensação de vazio ou de que nada faz sentido."
+        therapy: "Esse sofrimento é escutado com cuidado, e buscamos entender a sua história e o que ele comunica. Quando necessário, o acompanhamento pode ser combinado com avaliação médica."
+
+      - title: "Relacionamentos"
+        icon: "fas fa-users"
+        signs: "Dificuldade de se colocar, conflitos que se repetem, medo de se aproximar ou de ficar sozinho(a)."
+        therapy: "Podemos investigar como você se relaciona e quais padrões se repetem, abrindo espaço para vínculos mais conscientes."
+
+      - title: "Luto e perdas"
+        icon: "fas fa-leaf"
+        signs: "A morte de alguém querido, uma separação, a perda de um trabalho ou o fim de uma fase da vida."
+        therapy: "A dor é acolhida, e há tempo e espaço para elaborar a perda no seu ritmo."
+
+      - title: "Trabalho e carreira"
+        icon: "fas fa-briefcase"
+        signs: "Dúvidas sobre a profissão, esgotamento, insatisfação, dificuldade com cobranças ou com mudanças."
+        therapy: "Podemos pensar juntos o lugar que o trabalho ocupa na sua vida e o que você deseja para ele."
+
+      - title: "Envelhecimento e mudanças de fase"
+        icon: "fas fa-hourglass-half"
+        signs: "Aposentadoria, mudanças no corpo e na rotina, saída dos filhos de casa, dúvidas sobre o que fazer daqui para frente."
+        therapy: "Um espaço para olhar as transformações da vida e dar sentido ao momento atual."
+
+    note: "Atendo também crianças e adolescentes. No atendimento infantil, o trabalho conta com a orientação e a participação dos responsáveis."
+    urgent: "Se você está em sofrimento intenso ou pensando em se machucar, procure ajuda agora: ligue para o Centro de Valorização da Vida (188, 24 horas, gratuito) ou para o SAMU (192)."
+
+  services:
+    section: services
+    title: "Serviços"
+    text: "Formas de atendimento para você escolher a que for mais confortável."
+    intro: "Cada pessoa tem o seu momento e a sua necessidade. Por isso, o atendimento pode ser presencial ou on-line, sempre com hora marcada e com a privacidade que o trabalho clínico exige."
+    list:
+      - title: "Atendimento presencial"
+        icon: "fas fa-user"
+        desc: "Sessões com hora marcada, em um consultório pensado para o seu conforto e a sua privacidade."
+        details:
+          - "Sessões de aproximadamente 50 minutos"
+          - "Para crianças, adolescentes, adultos e idosos"
+          - "Abordagem psicanalítica"
+        link: "https://api.whatsapp.com/send?phone=5544998053627&text=Ol%C3%A1%20Raissa,%20gostaria%20de%20agendar%20um%20atendimento%20presencial"
+        link_text: "Agendar presencial"
+
+      - title: "Atendimento on-line"
+        icon: "fas fa-laptop"
+        desc: "Sessões por vídeo, com hora marcada, para quem não consegue se deslocar até o consultório."
+        details:
+          - "Sessões de aproximadamente 50 minutos"
+          - "Para adolescentes, adultos e idosos"
+          - "Basta ter internet e um local reservado"
+        link: "https://api.whatsapp.com/send?phone=5544998053627&text=Ol%C3%A1%20Raissa,%20gostaria%20de%20agendar%20um%20atendimento%20on-line"
+        link_text: "Agendar on-line"
+
+      - title: "Palestras"
+        icon: "fas fa-bullhorn"
+        desc: "Apresentações e workshops para pequenos grupos sobre saúde mental, relacionamentos e qualidade de vida."
+        details:
+          - "Para pequenos grupos"
+          - "Temas ligados à saúde mental"
+          - "Relacionamentos e qualidade de vida"
+        link: "https://api.whatsapp.com/send?phone=5544998053627&text=Ol%C3%A1%20Raissa,%20gostaria%20de%20saber%20mais%20sobre%20palestras"
+        link_text: "Solicitar palestra"
+
+    steps_title: "Como agendar"
+    steps:
+      - title: "Entre em contato"
+        desc: "Envie uma mensagem pelo WhatsApp dizendo se prefere atendimento presencial ou on-line."
+      - title: "Combinamos o horário"
+        desc: "Verificamos juntos um dia e um horário que sejam possíveis para você."
+      - title: "Primeira sessão"
+        desc: "Você é recebido(a) para conversar com calma e entender como o trabalho acontece."
+
+  how_it_works:
+    section: how_it_works
+    title: "Como funciona a psicoterapia"
+    lead: "A minha forma de ver e entender o ser humano é baseada na Teoria Psicanalítica, que utilizo como teoria e técnica nos meus atendimentos."
+    items:
+      - title: "O que é a psicoterapia psicanalítica"
+        icon: "fas fa-lightbulb"
+        body: |
+          Ela busca investigar as origens dos sofrimentos psíquicos por meio da interpretação do inconsciente.
+
+          Para isso, utilizamos a palavra como ferramenta de trabalho.
+
+      - title: "Como é uma sessão"
+        icon: "fas fa-comments"
+        body: |
+          Você fala sobre o que está sentindo, e eu ajudo a interpretar e a investigar as origens e as possíveis vias de transformação do sofrimento.
+
+          Isso não significa que vamos "apenas conversar". A escuta do psicoterapeuta é treinada e baseada em métodos consolidados cientificamente, para que haja possibilidade de intervenção responsável.
+
+      - title: "Frequência e duração"
+        icon: "fas fa-clock"
+        highlights:
+          - value: "1x"
+            label: "por semana, no mínimo"
+          - value: "50 min"
+            label: "por sessão, aproximadamente"
+        body: |
+          Para que o tratamento seja satisfatório, nos encontraremos ao menos uma vez por semana.
+
+      - title: "Sigilo e ética"
+        icon: "fas fa-lock"
+        body: |
+          O trabalho do psicoterapeuta é orientado pelo Código de Ética Profissional do Psicólogo, que deve garantir o sigilo de tudo o que é dito e produzido durante as sessões, além de orientar a conduta ética do profissional em relação ao seu paciente.
 
   team:
-    title: "Minhas redes:"
-    text: ""
-    subtext: "Me acompanhe nas redes sociais para saber mais sobre meu trabalho."
     section: team
+    title: "Minhas redes"
+    text: "Conteúdos sobre saúde mental e bem-estar, além de novidades sobre o meu trabalho."
+    subtext: "Me acompanhe nas redes sociais para saber mais sobre meu trabalho."
     people:
-      - name: "Raíssa Fachinello"
-        role: "Psicóloga Cliníca"
-        image: assets/img/team/raissa.jpg
+      - name: "Raíssa Bueno Fachinello"
+        role: "Psicóloga Clínica · CRP 08/20509"
+        image: /assets/img/team/raissa.jpg
+        alt: "Raíssa Bueno Fachinello, psicóloga clínica"
         social:
-          # - url: https://twitter.com
-          #   icon: fab fa-twitter
-          - url: https://www.facebook.com/psicologaraissabueno
-            icon: fab fa-facebook-f
-          # - url: https://linkedin.com
-          #   icon: fab fa-linkedin-in
+          - label: "Instagram"
+            icon: "fab fa-instagram"
+            url: "https://www.instagram.com/raissafachinellopsi"
+          - label: "Facebook"
+            icon: "fab fa-facebook-f"
+            url: "https://www.facebook.com/psicologaraissabueno"
 
   contact:
-    title: "Entre em contato"
-    text: Ou pelo telefone <b>(44) 99805-3627 </b>
     section: contact
+    title: "Entre em contato"
+    text: "Escolha a forma mais confortável para falar comigo."
+
+    # Cartão da esquerda
+    side_title: "Prefere falar agora?"
+    side_text: "Chame no WhatsApp para tirar dúvidas e agendar o seu atendimento."
+    whatsapp_text: "Conversar no WhatsApp"
+    whatsapp_link: "https://api.whatsapp.com/send?phone=5544998053627&text=Ol%C3%A1%20Raissa,%20gostaria%20de%20agendar%20um%20atendimento"
+    phone_display: "(44) 99805-3627"
+    phone_link: "tel:+5544998053627"
+
+    # Formulário
+    form_title: "Ou envie uma mensagem"
     name: "Nome*"
-    name-validation: "Por favor preencha seu nome."
-    email: "Email*"
-    email-validation: "Por favor preencha seu email."
+    name-validation: "Por favor, informe seu nome."
+    email: "E-mail*"
+    email-validation: "Por favor, informe seu e-mail."
     phone: "Telefone*"
-    phone-validation: "Por favor preencha o telefone."
+    phone-validation: "Por favor, informe seu telefone."
     message: "Mensagem*"
-    message-validation: "Por favor preencha a mensagem"
-    subject: "Contact Form Submission"
-    submit: "Enviar Mensagem"
+    message-validation: "Por favor, escreva sua mensagem."
+    submit: "Enviar mensagem"
+    subject: "Contato pelo site"
+    sensitive_note: "Para a sua privacidade, não descreva detalhes do seu caso por aqui. Isso podemos conversar no atendimento."
+    privacy_note: "Ao enviar, você concorda que seus dados sejam usados apenas para retornar o seu contato, conforme a"
+    privacy_link_text: "Política de Privacidade"
+
+  address:
+    section: address
+    title: "Endereço"
+    text: "Atendimento presencial com hora marcada."
+    place: "Consultório"
+    lines:
+      - "Rua Néo Alves Martins, 3415"
+      - "Ed. Albert Sabin, Sala 304"
+      - "Zona 01, Maringá - PR"
+      - "CEP 87013-060"
+    directions_text: "Como chegar"
+    open_text: "Abrir no Google Maps"
+    map_title: "Mapa com a localização do consultório"
+    map_query: "Psicóloga Raíssa Bueno Fachinello - Psicoterapia para Adultos e Crianças, Maringá"
+    directions_query: "Rua Néo Alves Martins, 3415, Maringá - PR, 87013-060"
 
   footer:
     legal: "Política de Privacidade"
+    credentials: "Psicóloga clínica · CRP 08/20509 · Maringá - PR"
     social:
-      - url: https://twitter.com
-        icon: "fab fa-twitter"
-      - url: https://facebook.com
-        icon: "fab fa-facebook-f"
-      - url: https://linkedin.com
-        icon: "fab fa-linkedin-in"
-      - url: https://github.com/raviriley/agency-jekyll-theme
-        icon: "fab fa-github"
-      - url: https://instagram.com
+      - label: "Instagram"
         icon: "fab fa-instagram"
-en-US:
-  <<: *DEFAULT_EN
-en-CA:
-  <<: *DEFAULT_EN
-en-GB:
-  <<: *DEFAULT_EN
-en-AU:
-  <<: *DEFAULT_EN
+        url: "https://www.instagram.com/raissafachinellopsi"
+      - label: "Facebook"
+        icon: "fab fa-facebook-f"
+        url: "https://www.facebook.com/psicologaraissabueno"

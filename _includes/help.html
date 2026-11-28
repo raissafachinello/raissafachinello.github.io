@@ -1,0 +1,76 @@
+<!-- Help -->
+{% assign t = site.data.sitetext[site.locale].help %}
+{% if t %}
+<section class="page-section help-section" id="{{ t.section | default: "help" }}">
+  <div class="container">
+
+    <div class="text-center">
+      <h2 class="section-heading text-uppercase">{{ t.title }}</h2>
+      {% if t.text %}<h3 class="section-subheading text-muted">{{ t.text }}</h3>{% endif %}
+      {% if t.intro %}<p class="help-intro">{{ t.intro }}</p>{% endif %}
+    </div>
+
+    <div class="help-grid">
+      {% for item in t.items %}
+      <article class="help-card">
+        <span class="help-icon" aria-hidden="true"><i class="{{ item.icon | default: "fas fa-heart" }}"></i></span>
+        <h4 class="help-title">{{ item.title }}</h4>
+        <p class="help-label">Você pode se identificar se vive:</p>
+        <p class="help-signs">{{ item.signs }}</p>
+        <p class="help-label">Na psicoterapia:</p>
+        <p class="help-therapy">{{ item.therapy }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if t.note %}<p class="help-note">{{ t.note }}</p>{% endif %}
+
+    {% if t.cta_link %}
+    <div class="text-center help-cta-wrap">
+      <a class="btn btn-primary btn-xl" href="{{ t.cta_link }}" target="_blank" rel="noopener noreferrer">
+        {{ t.cta_text | default: "Agendar atendimento" }}
+      </a>
+    </div>
+    {% endif %}
+
+    {% if t.urgent %}
+    <p class="help-urgent"><i class="fas fa-life-ring" aria-hidden="true"></i> {{ t.urgent }}</p>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .help-section { background: var(--cor-faixa, #f1f8f8); }
+
+  .help-intro { max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;
+                line-height: 1.8; color: #3d4852; }
+
+  .help-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+               max-width: 1050px; margin: 3rem auto 0; }
+  @media (min-width: 768px) { .help-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 992px) { .help-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .help-card { background: #fff; border: 1px solid var(--cor-borda, #e3eeee); border-radius: 16px;
+               padding: 2rem 1.6rem; text-align: left;
+               box-shadow: 0 2px 12px rgba(var(--cor-rgb, 47, 127, 127), .08); }
+  .help-icon { width: 52px; height: 52px; border-radius: 50%; display: flex;
+               align-items: center; justify-content: center; margin-bottom: 1rem;
+               background: var(--cor-suave, #e6f4f4); color: var(--cor-escura, #266a6a);
+               font-size: 1.25rem; }
+  .help-title { font-size: 1.2rem; color: var(--cor-escura, #266a6a); margin-bottom: 1rem; }
+  .help-label { margin: 0 0 .2rem; font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+                text-transform: uppercase; color: var(--cor-principal, #2f7f7f); }
+  .help-signs, .help-therapy { margin: 0 0 1rem; font-size: 1rem; line-height: 1.7; color: #3d4852; }
+  .help-therapy { margin-bottom: 0; }
+
+  .help-note { max-width: 700px; margin: 2rem auto 0; text-align: center;
+               font-size: 1rem; line-height: 1.7; color: #3d4852; }
+  .help-cta-wrap { margin-top: 1.75rem; }
+  .help-urgent { max-width: 700px; margin: 2rem auto 0; padding: .9rem 1.1rem; text-align: center;
+                 font-size: .92rem; line-height: 1.6; color: #5b6770; background: #fff;
+                 border: 1px solid var(--cor-borda, #e3eeee); border-radius: 12px; }
+  .help-urgent i { color: var(--cor-principal, #2f7f7f); margin-right: .35rem; }
+</style>
+{% endif %}
+<!-- End Help -->

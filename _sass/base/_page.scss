@@ -1,93 +1,76 @@
-// Global styling for this template
+// Paleta como variáveis CSS (usadas pelos includes)
+:root {
+  --cor-principal:   #{$primary};
+  --cor-escura:      #{$primary-dark};
+  --cor-hover:       #{$primary-darker};
+  --cor-suave:       #{$primary-soft};
+  --cor-faixa:       #{$primary-band};
+  --cor-borda:       #{$primary-border};
+  --cor-borda-campo: #{$primary-field};
+  --cor-rgb:         #{$primary-rgb};
+}
+
 body {
   overflow-x: hidden;
   @include body-font;
 }
 
-p {
-  line-height: 1.75;
-}
+p { line-height: 1.75; }
 
 a {
   color: $primary;
-  &:hover {
-    color: darken($primary, 10%);
-  }
+  &:hover { color: $primary-dark; }
 }
 
-.text-primary {
-  color: $primary !important;
-}
+.text-primary { color: $primary !important; }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   @include heading-font;
 }
 
-@media (min-width: 300px) {
-  .page-section {
-    height: 100vh;
-    overflow: hidden;
-    h2.section-heading {
-      font-size: 20px;
-      margin-top: 0;
-      margin-bottom: 15px;
-      color: #47aaab;
-    }
-    h3.section-subheading {
-      font-size: 16px;
-      font-weight: 400;
-      font-style: italic;
-      margin-bottom: 75px;
-      text-transform: none;
-      @include serif-font;
-    }
+// Seções: crescem com o conteúdo (sem altura fixa nem overflow escondido)
+.page-section {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 5rem 0 3rem;
+
+  h2.section-heading {
+    font-size: 20px;
+    margin: 0 0 15px;
+    color: $primary;
+  }
+  h3.section-subheading {
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 75px;
+    text-transform: none;
+    @include serif-font;
   }
 }
 @media (min-width: 768px) {
+  .page-section h2.section-heading { font-size: 40px; }
+}
+// Desktop: pelo menos uma tela, centralizado na vertical, mas pode crescer
+@media (min-width: 992px) {
   .page-section {
-    height: 95vh;
-    padding: 100px 0;
-    h2.section-heading {
-      font-size: 40px;
-      margin-top: 0;
-      margin-bottom: 15px;
-    }
-    h3.section-subheading {
-      font-size: 16px;
-      font-weight: 400;
-      font-style: italic;
-      margin-bottom: 75px;
-      text-transform: none;
-      @include serif-font;
-    }
-  }
-
-  section {
-    padding: 150px 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 0 3rem;
+    > .container { width: 100%; }
   }
 }
 
-// Highlight color customization
-::-moz-selection {
-  background: $primary;
-  text-shadow: none;
-}
+#about,
+#how_it_works { background-color: $gray-100; }
 
+// Cor de seleção de texto
 ::selection {
   background: $primary;
+  color: #fff;
   text-shadow: none;
 }
-
-img::selection {
-  background: transparent;
-}
-
-img::-moz-selection {
-  background: transparent;
-}
+img::selection { background: transparent; }

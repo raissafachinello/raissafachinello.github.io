@@ -14,27 +14,44 @@
 #theme: jekyll-agency
 remote_theme: raviriley/agency-jekyll-theme
 
-url    : "" # the base hostname & protocol for your site, e.g. http://example.com
-baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://raissafachinello.com.br"
+baseurl: ""
 
-title      : Raíssa Bueno Fachinello
-email      : raissabuenof@gmail.com #this is also the email contact forms will go to
-description: "Site description"
-author     : Raissa Bueno Fachinello
-# logo:     #optional, defaults to site title
-  # path: assets\img\clients\creative-market.jpg
-  # height: 60 #height in px, defaults to 52px
+home_title: "Psicóloga em Maringá | Raíssa Bueno Fachinello - CRP 08/20509"
+title: Raíssa Bueno Fachinello
+email: raissabuenof@gmail.com
+description: "Psicóloga clínica em Maringá - Paraná. Psicoterapia psicanalítica para adultos e idosos, presencial e online. CRP 08/20509."
+author: Raíssa Bueno Fachinello
 
-locale: "en-US" # See available languages in _data/sitetext.yml
+locale: "en-US"
+timezone: America/Sao_Paulo
 
 collections:
   portfolio:
-
+  
+business:
+  telephone: "+5544998053627"
+  street: "Rua Néo Alves Martins, 3415, Ed. Albert Sabin, Sala 304"
+  city: "Maringá"
+  region: "PR"
+  postal_code: "87013-060"
+  same_as:
+    - "https://www.instagram.com/raissafachinellopsi"
+    - "https://www.facebook.com/psicologaraissabueno"
 markdown: kramdown
 
-# Uncomment following line to use Formspree form ID based URL instead of email based URL
-# Details: https://help.formspree.io/hc/en-us/articles/360017735154-How-to-prevent-spam
 formspree_form_path: "f/xqkwreol"
 
 plugins:
   - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - jekyll-agency.gemspec
+  - README.md
+  - LICENSE.txt
+  - screenshot.PNG
+  - vendor
