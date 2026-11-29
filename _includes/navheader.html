@@ -40,13 +40,12 @@
   <!-- End Header -->
 
   <style>
-    /* Topo */
+    /* Topo: ocupa a tela inteira (100svh evita o corte pela barra do navegador no celular) */
     :root { --hero-pos: center 20%; }   /* ajuste para enquadrar o rosto */
     header.masthead { position: relative; display: flex; align-items: flex-end;
-                      min-height: 70vh; padding: 0 !important;
+                      min-height: 100vh; min-height: 100svh; padding: 0 !important;
                       background-size: cover; background-repeat: no-repeat;
                       background-position: var(--hero-pos); }
-    @media (min-width: 992px) { header.masthead { min-height: 82vh; } }
     header.masthead::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
                               background: linear-gradient(to top, rgba(18,36,36,.85) 0%,
                                           rgba(18,36,36,.5) 40%, rgba(18,36,36,0) 75%); }

@@ -34,6 +34,9 @@
                         background: var(--cor-acao, #a65a47); color: #fff;
                         box-shadow: 0 6px 18px rgba(0,0,0,.25);
                         transition: transform .2s ease, background .2s ease; }
+      /* Na home, some enquanto os botões do topo estão na tela (eles já levam ao WhatsApp) */
+      .whatsapp-float { transition: transform .25s ease, background .2s ease, opacity .25s ease, visibility .25s; }
+      .whatsapp-float.is-hidden { opacity: 0; visibility: hidden; transform: translateY(1rem); }
       .whatsapp-float:hover { color: #fff; background: var(--cor-acao-hover, #8a4a3a); transform: translateY(-2px); }
       .whatsapp-float-label { display: none; font-size: 1rem; font-weight: 600; }
       @media (min-width: 768px) { .whatsapp-float-label { display: inline; } }
@@ -50,5 +53,19 @@
 
     <!-- Navegação (menu, rolagem suave, destaque da seção atual) -->
     <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+    <script>
+      (function () {
+        var float = document.querySelector(".whatsapp-float");
+        var heroBtns = document.querySelector(".hero-actions");
+        if (!float || !heroBtns) { return; }
+        function update() {
+          var r = heroBtns.getBoundingClientRect();
+          float.classList.toggle("is-hidden", r.bottom > 0 && r.top < window.innerHeight);
+        }
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+      })();
+    </script>
   </body>
 </html>

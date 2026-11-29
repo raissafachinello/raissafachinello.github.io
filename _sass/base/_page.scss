@@ -104,24 +104,30 @@ body.menu-open .nav-backdrop { opacity: 1; visibility: visible; }
 }
 
 // ---------------------------------------------------------------------------
-// Ritmo de cores da home: areia → sálvia → noite (adultos) → areia → sálvia...
+// Ritmo de cores da home: areia → noite (adultos) → sálvia → areia → sálvia...
 // ---------------------------------------------------------------------------
 #about,
 #how_it_works,
 #contact { background-color: $bg; }
 
-#help,
+#services,
 #team,
 #address { background-color: $band; }
 
-// "Adultos e idosos": faixa escura, cartões claros por cima
-#services {
+// "Como posso ajudar" (destino do botão "Adultos e idosos"): faixa escura, cartões claros por cima
+#help {
   background-color: $night;
   h2.section-heading { color: $text-on-night; }
   h3.section-subheading,
-  .services-intro,
-  .services-note { color: $text-on-night-soft !important; }
+  .help-intro,
+  .help-note { color: $text-on-night-soft !important; }
+  .help-note-link { color: $text-on-night; text-decoration: underline;
+                    text-underline-offset: .2em;
+                    &:hover, &:focus { color: #fff; } }
 }
+// Na faixa sálvia, o quadro "Como agendar" fica claro para se destacar
+#services .services-steps { background-color: $card; border: 1px solid $border; }
+
 
 // Cor de seleção de texto
 ::selection {
