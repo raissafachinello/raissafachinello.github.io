@@ -16,7 +16,7 @@ en-US:
     intro: |
       Sou **Raíssa Bueno Fachinello**, psicóloga clínica. Atendo crianças, adolescentes, adultos e idosos, com abordagem psicanalítica, desde 2014.
 
-      Sou especialista em Neuropsicologia e pós-graduada em Psicoterapia Psicanalítica Contemporânea.
+      Sou especialista em Psicoterapia Psicanalítica Contemporânea e Neuropsicologia.
 
       No consultório, recebo pessoas de diferentes idades, com demandas muito diversas, como:
     tags:
@@ -232,7 +232,7 @@ en-US:
         section: address
 
     # Coluna 3: contato (telefone e WhatsApp vêm da seção "contact")
-    contact_title: "Falar comigo"
+    contact_title: "Fale comigo"
     whatsapp_text: "Chamar no WhatsApp"
     social:
       - label: "@raissafachinellopsi"
