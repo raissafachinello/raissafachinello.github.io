@@ -39,22 +39,53 @@
   <!-- Dados estruturados (só na home) -->
   {% if page.url == '/' and site.business %}
   <script type="application/ld+json">
+  {% assign b = site.business %}
+  {% assign home_url = '/' | absolute_url %}
+  {% assign map_q = site.data.sitetext[site.locale].address.map_query | url_encode %}
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": {{ site.title | jsonify }},
-    "description": {{ seo_description | jsonify }},
-    "url": {{ site.url | jsonify }},
-    "telephone": {{ site.business.telephone | jsonify }},
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": {{ site.business.street | jsonify }},
-      "addressLocality": {{ site.business.city | jsonify }},
-      "addressRegion": {{ site.business.region | jsonify }},
-      "postalCode": {{ site.business.postal_code | jsonify }},
-      "addressCountry": "BR"
-    },
-    "sameAs": {{ site.business.same_as | jsonify }}
+    "@graph": [
+      {
+        "@type": "MedicalBusiness",
+        "@id": {{ home_url | append: '#consultorio' | jsonify }},
+        "name": {{ site.title | append: ' - Psicóloga' | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "url": {{ home_url | jsonify }},
+        "telephone": {{ b.telephone | jsonify }},
+        "email": {{ site.email | jsonify }},
+        {% if site.og_image %}"image": {{ site.og_image | absolute_url | jsonify }},{% endif %}
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": {{ b.street | jsonify }},
+          "addressLocality": {{ b.city | jsonify }},
+          "addressRegion": {{ b.region | jsonify }},
+          "postalCode": {{ b.postal_code | jsonify }},
+          "addressCountry": "BR"
+        },
+        "areaServed": { "@type": "City", "name": {{ b.city | jsonify }} },
+        {% if map_q %}"hasMap": {{ 'https://www.google.com/maps/search/?api=1&query=' | append: map_q | jsonify }},{% endif %}
+        {% if b.opening_hours and b.opening_hours.size > 0 %}"openingHours": {{ b.opening_hours | jsonify }},{% endif %}
+        "founder": { "@id": {{ home_url | append: '#raissa' | jsonify }} },
+        "sameAs": {{ b.same_as | jsonify }}
+      },
+      {
+        "@type": "Person",
+        "@id": {{ home_url | append: '#raissa' | jsonify }},
+        "name": {{ site.author | jsonify }},
+        "jobTitle": {{ b.job_title | jsonify }},
+        {% if b.photo %}"image": {{ b.photo | absolute_url | jsonify }},{% endif %}
+        "url": {{ home_url | jsonify }},
+        "worksFor": { "@id": {{ home_url | append: '#consultorio' | jsonify }} },
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Registro profissional",
+          "name": {{ b.crp | jsonify }},
+          "recognizedBy": { "@type": "Organization", "name": "Conselho Regional de Psicologia da 8ª Região (CRP-08)" }
+        },
+        "knowsAbout": {{ b.knows_about | jsonify }},
+        "sameAs": {{ b.same_as | jsonify }}
+      }
+    ]
   }
   </script>
   {% endif %}

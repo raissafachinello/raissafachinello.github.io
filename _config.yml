@@ -25,6 +25,20 @@ business:
   same_as:
     - "https://www.instagram.com/raissafachinellopsi"
     - "https://www.facebook.com/psicologaraissabueno"
+  # Dados da profissional (entidade "Person" no schema)
+  job_title: "Psicóloga clínica"
+  crp: "CRP 08/20509"
+  photo: /assets/img/team/raissa.jpg
+  knows_about:
+    - "Psicoterapia psicanalítica"
+    - "Psicanálise"
+    - "Neuropsicologia"
+    - "Psicologia infantil"
+    - "Ansiedade"
+    - "Depressão"
+  # Horários: só preencha se o mesmo horário também aparecer no texto do site.
+  # Exemplo: ["Mo-Fr 08:00-20:00"]
+  opening_hours: []
 markdown: kramdown
 
 # Silencia o aviso de depreciação do @import do Sass no build local (Dart Sass).
