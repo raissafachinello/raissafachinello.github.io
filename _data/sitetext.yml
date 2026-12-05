@@ -206,6 +206,9 @@ en-US:
       - "Ed. Albert Sabin, Sala 304"
       - "Zona 01, Maringá - PR"
       - "CEP 87013-060"
+    # Mesmo horário do Perfil da Empresa no Google. Se mudar aqui, mude lá e em
+    # business.opening_hours no _config.yml.
+    hours: "Segunda a sexta, das 8h às 19h<br>Sábado, das 8h às 12h"
     directions_text: "Como chegar"
     open_text: "Abrir no Google Maps"
     map_title: "Mapa com a localização do consultório"

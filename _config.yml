@@ -22,7 +22,10 @@ business:
   city: "Maringá"
   region: "PR"
   postal_code: "87013-060"
+  # Perfil da Empresa no Google (link pelo "cid" do Google Maps)
+  google_maps: "https://maps.google.com/?cid=8762574324131755457"
   same_as:
+    - "https://maps.google.com/?cid=8762574324131755457"
     - "https://www.instagram.com/raissafachinellopsi"
     - "https://www.facebook.com/psicologaraissabueno"
   # Dados da profissional (entidade "Person" no schema)
@@ -38,7 +41,7 @@ business:
     - "Depressão"
   # Horários: só preencha se o mesmo horário também aparecer no texto do site.
   # Exemplo: ["Mo-Fr 08:00-20:00"]
-  opening_hours: []
+  opening_hours: ["Mo-Fr 08:00-19:00", "Sa 08:00-12:00"]
 markdown: kramdown
 
 # Silencia o aviso de depreciação do @import do Sass no build local (Dart Sass).

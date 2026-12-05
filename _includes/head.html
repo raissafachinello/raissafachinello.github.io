@@ -63,7 +63,7 @@
           "addressCountry": "BR"
         },
         "areaServed": { "@type": "City", "name": {{ b.city | jsonify }} },
-        {% if map_q %}"hasMap": {{ 'https://www.google.com/maps/search/?api=1&query=' | append: map_q | jsonify }},{% endif %}
+        {% if b.google_maps %}"hasMap": {{ b.google_maps | jsonify }},{% elsif map_q %}"hasMap": {{ 'https://www.google.com/maps/search/?api=1&query=' | append: map_q | jsonify }},{% endif %}
         {% if b.opening_hours and b.opening_hours.size > 0 %}"openingHours": {{ b.opening_hours | jsonify }},{% endif %}
         "founder": { "@id": {{ home_url | append: '#raissa' | jsonify }} },
         "sameAs": {{ b.same_as | jsonify }}
@@ -101,7 +101,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Início", "item": {{ home_url | jsonify }} },
-          { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ seo_url | jsonify }} }
+          { "@type": "ListItem", "position": 2, "name": {{ page.breadcrumb | default: page.title | jsonify }}, "item": {{ seo_url | jsonify }} }
         ]
       }{% if page.service and site.business %},
       {
