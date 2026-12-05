@@ -4,13 +4,19 @@ title: Psicologia Infantil
 permalink: /psicologia-infantil/
 description: "Psicoterapia infantil em Maringá com a psicóloga Raíssa Bueno Fachinello. Atendimento à criança e orientação à família, com escuta acolhedora e o brincar como linguagem."
 
+# Dados estruturados (schema.org "Service"), gerados em _includes/head.html
+service:
+  name: "Psicoterapia infantil"
+  type: "Psicoterapia"
+  audience: "Crianças e suas famílias"
+
 # ---------------------------------------------------------------------------
 # Textos da página. Edite aqui sem mexer no HTML abaixo.
 # ---------------------------------------------------------------------------
 whatsapp_link: "https://api.whatsapp.com/send?phone=5544998053627&text=Ol%C3%A1%20Raissa,%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20infantil"
 
 hero:
-  eyebrow: "Psicologia Infantil"
+  eyebrow: "Psicologia Infantil em Maringá"
   title: "Um espaço para a criança ser escutada"
   text: "Psicoterapia infantil em Maringá, com acolhimento para a criança e orientação para a família. No consultório, o brincar é a forma de a criança falar sobre o que sente."
   cta: "Conversar sobre o atendimento"
@@ -101,8 +107,11 @@ closing:
   <div class="container">
     <div class="inf-hero-grid">
       <div class="inf-hero-inner">
-        <span class="inf-eyebrow"><i class="fas fa-child" aria-hidden="true"></i> {{ page.hero.eyebrow }}</span>
-        <h1 class="inf-hero-title">{{ page.hero.title }}</h1>
+        <!-- O selo faz parte do h1: assim o título principal da página contém "Psicologia Infantil em Maringá" -->
+        <h1 class="inf-hero-h1">
+          <span class="inf-eyebrow"><i class="fas fa-child" aria-hidden="true"></i> {{ page.hero.eyebrow }}</span>
+          <span class="inf-hero-title">{{ page.hero.title }}</span>
+        </h1>
         <p class="inf-hero-text">{{ page.hero.text }}</p>
         <div class="inf-actions">
           <a class="btn btn-primary btn-xl" href="{{ page.whatsapp_link }}" target="_blank" rel="noopener noreferrer">
@@ -253,7 +262,8 @@ closing:
                  border-radius: 999px; background: var(--cor-suave);
                  color: var(--cor-escura); font-family: 'Montserrat', sans-serif;
                  font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .inf-hero-title { margin: 1.1rem 0 1rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2;
+  .inf-hero-h1 { margin: 0; }
+  .inf-hero-title { display: block; margin: 1.1rem 0 1rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2;
                     color: var(--cor-escura); text-transform: none; }
   .inf-hero-text { font-size: clamp(1rem, 2.2vw, 1.2rem); color: var(--cor-texto-suave); margin-bottom: 1.75rem; }
   .inf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }

@@ -6,7 +6,7 @@ description: Como este site trata os dados de quem entra em contato com a psicó
 
 <style>
   .legal { max-width: 760px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; color: var(--cor-texto); }
-  .legal h2 { font-size: 1.25rem; text-transform: none; color: var(--cor-escura); margin: 2.25rem 0 .75rem; }
+  .legal h1, .legal h2 { font-size: 1.25rem; text-transform: none; color: var(--cor-escura); margin: 2.25rem 0 .75rem; }
   .legal ul { padding-left: 1.25rem; }
   .legal li { margin-bottom: .4rem; }
   .legal .legal-date { font-size: .95rem; color: var(--cor-texto-suave); }
@@ -14,7 +14,7 @@ description: Como este site trata os dados de quem entra em contato com a psicó
 </style>
 
 <div class="legal col-lg-12 text-center">
-	<h2 class="section-heading text-uppercase">Política de Privacidade</h2>
+	<h1 class="section-heading text-uppercase">Política de Privacidade</h1>
 </div>
 
 <div class="legal" markdown="1">

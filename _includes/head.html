@@ -90,6 +90,41 @@
   </script>
   {% endif %}
 
+  <!-- Dados estruturados das páginas internas: trilha (breadcrumb) e, se houver "service:" no front matter, o serviço -->
+  {% if page.url != '/' and page.title and page.sitemap != false %}
+  {% assign home_url = '/' | absolute_url %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": {{ home_url | jsonify }} },
+          { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ seo_url | jsonify }} }
+        ]
+      }{% if page.service and site.business %},
+      {
+        "@type": "Service",
+        "@id": {{ seo_url | append: '#servico' | jsonify }},
+        "name": {{ page.service.name | jsonify }},
+        "serviceType": {{ page.service.type | default: page.service.name | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "url": {{ seo_url | jsonify }},
+        "provider": {
+          "@type": "MedicalBusiness",
+          "@id": {{ home_url | append: '#consultorio' | jsonify }},
+          "name": {{ site.title | append: ' - Psicóloga' | jsonify }},
+          "url": {{ home_url | jsonify }}
+        },
+        "areaServed": { "@type": "City", "name": {{ site.business.city | jsonify }} }{% if page.service.audience %},
+        "audience": { "@type": "Audience", "audienceType": {{ page.service.audience | jsonify }} }{% endif %}
+      }{% endif %}
+    ]
+  }
+  </script>
+  {% endif %}
+
   <!-- Bootstrap core CSS -->
   <link href="{{ '/assets/css/bootstrap.min.css' | relative_url }}" rel="stylesheet" />
 
