@@ -1,6 +1,8 @@
 ---
 layout: page
 title: Política de Privacidade
+# Mesmo endereço usado nos links do site; o canonical e o sitemap passam a usar /legal
+permalink: /legal
 description: Como este site trata os dados de quem entra em contato com a psicóloga Raíssa Bueno Fachinello.
 ---
 
